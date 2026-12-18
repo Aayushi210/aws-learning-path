@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f141b);--ink:light-dark(#16191f,#e9ecef);--mut:light-dark(#545b64,#a7b1bd);--accent:light-dark(#c45500,#ff9900);--btn:#ff9900;--on:#16191f;--rule:light-dark(#d5dbdb,#2c3645);--soft:light-dark(#f4f5f6,#1a212c);--card:light-dark(#fff,#141a23);--shade:light-dark(#d5dbdb,#06090d);--deep:#232f3e;--warn:light-dark(#a3261c,#ff9d92);--wbg:light-dark(#fbefed,#2a1614);--cbg:light-dark(#f6f7f8,#0b1017)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -28,7 +29,7 @@ select,input[type=search],input[type=text]{min-height:44px;font-size:16px;paddin
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script>try{const t=localStorage.getItem("awsPath.theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{const t=localStorage.getItem("awsPath.theme");if(t==="dark"||t==="light")document.documentElement.dataset.mode=t;}catch(e){}</script>
 </head>
 <body>
 
@@ -1213,14 +1214,15 @@ function route(){
 
 /* ---------- theme switch ---------- */
 const mq=matchMedia("(prefers-color-scheme: dark)");
-const curTheme=()=>document.documentElement.dataset.theme||(mq.matches?"dark":"light");
+const root=document.documentElement;
+const curTheme=()=>root.dataset.mode||root.dataset.theme||(mq.matches?"dark":"light");
 function syncTheme(){
   const d=curTheme()==="dark",b=$("#theme-btn"),l=d?"Switch to light theme":"Switch to dark theme";
   $("#theme-lbl").textContent=d?"Light":"Dark";b.setAttribute("aria-label",l);b.title=l;b.classList.toggle("isdark",d);
 }
 mq.addEventListener("change",syncTheme);
 const themeObs=new MutationObserver(syncTheme);
-themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+themeObs.observe(root,{attributes:true,attributeFilter:["data-theme","data-mode"]});
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
@@ -1234,7 +1236,7 @@ document.addEventListener("click",e=>{
   }
   if(t.id==="theme-btn"){
     const n=curTheme()==="dark"?"light":"dark";
-    document.documentElement.dataset.theme=n;
+    root.dataset.mode=n;
     try{localStorage.setItem("awsPath.theme",n);}catch(err){}
     syncTheme();return;
   }
