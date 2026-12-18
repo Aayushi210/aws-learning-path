@@ -12,6 +12,19 @@ Every lesson follows the same shape:
 6. **Watch your bill**: what the lab costs and how to clean up
 7. **Check yourself**: a short quiz
 
+## Services catalogue
+
+A **Services** tab covers 55 AWS services across compute and hosting, containers, storage, databases, networking, app integration, security, DevOps, monitoring, AI/ML and analytics. Each service has:
+
+- a one-line description and an everyday analogy
+- when to use it, and what to watch out for
+- how you pay
+- the Azure equivalent
+- interview questions with answers
+- a link to the lesson that teaches it hands-on
+
+Services are tagged **Must know**, **Common** or **Good to know** for developer, web and AI roles, and nine **stack recipes** (static site, serverless API, classic web app, microservices, RAG chatbot and more) filter the catalogue to the services each stack uses.
+
 The site also includes a certification route, an Azure / Power Platform to AWS service map, a day-one safety checklist, a glossary and a VPC subnet calculator.
 
 ## Levels
