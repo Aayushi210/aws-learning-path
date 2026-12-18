@@ -29,6 +29,8 @@ The site also includes a certification route, an Azure / Power Platform to AWS s
 
 It is one self-contained file. Open `index.html` in any browser, or turn on **GitHub Pages** (Settings → Pages → Deploy from branch → `main` / root) to get a link. GitHub Pages on a free account needs the repository to be public.
 
+Use the **Dark / Light** button in the top bar to switch themes; your choice is remembered.
+
 Progress, quiz answers and checklist ticks are saved in your browser's local storage only.
 
 ## Notes
