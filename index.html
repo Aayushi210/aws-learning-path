@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS learning path</title>
+<meta name="claude:search" content="A self-paced AWS course website that goes from cloud basics to advanced architecture in 32 lessons across six levels. Each lesson has an everyday scenario, a simple explanation, step-by-step solution, design patterns, a hands-on lab with copyable CLI commands, cost warnings and a short quiz, with progress saved in the browser. Also has a certification route, an Azure-to-AWS service map, a glossary and a day-one safety checklist, like a free online cloud bootcamp or study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c111a);--ink:light-dark(#14161a,#e6ebf2);--mut:light-dark(#56606c,#a3afc0);--accent:light-dark(#1f4e9c,#86b4ff);--on:light-dark(#fff,#0a1528);--rule:light-dark(#dbe0e8,#243145);--soft:light-dark(#eef3fb,#121c2c);--card:light-dark(#fff,#0f1724);--shade:light-dark(#c9d6ec,#050912);--deep:light-dark(#173e7a,#13294d);--warn:light-dark(#a3261c,#ff9d92);--wbg:light-dark(#fbefed,#2a1614);--cbg:light-dark(#f4f6fa,#0a101a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+a{color:var(--accent)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.tag{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 6px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+select,input[type=search],input[type=text]{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);width:100%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.top .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:21px;color:var(--ink);text-decoration:none;margin-right:auto;padding:8px 0}
+.nav{display:flex;gap:2px;max-width:100%}
+.nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px}
+.nav a:hover{background:var(--soft)}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="#">AWS learning path</a><nav class="nav scroll" aria-label="Sections"><a href="#roadmap">Roadmap</a><a href="#certs">Certifications</a><a href="#azure">Azure to AWS</a><a href="#safety">Safety checklist</a><a href="#glossary">Glossary</a></nav></div></header>
+
+<div id="home">
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;grid-column:1/-1;max-width:24em;margin:0}
+.intro{max-width:68ch;color:var(--mut);font-size:17px;margin:0 0 18px}
+.pic{margin:0;background:var(--soft);border-radius:14px;padding:clamp(8px,2vw,20px)}
+.pic svg{width:100%;height:auto;display:block}
+.pic figcaption{font-size:14px;color:var(--mut);padding:8px 6px 0}
+.pic text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.pic .sub{fill:var(--mut);font-size:12px}
+.pic .n{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+.pic .sh{fill:var(--shade)}
+.pic .box{fill:none;stroke:var(--accent);stroke-width:1.5}
+.pic .dash{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 5}
+.pic .ln{fill:none;stroke:var(--accent);stroke-width:2;marker-end:url(#ah)}
+.pic .lv circle{fill:var(--accent)}.pic .lv text{fill:var(--on);font-size:12px;font-weight:700;text-anchor:middle}
+.figs{border-top:3px solid var(--ink)}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.figs b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1}
+.figs span{color:var(--mut);font-size:15px;text-align:right}
+.cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;padding:10px 18px;background:var(--accent);color:var(--on);border-radius:8px;text-decoration:none;font-weight:600;text-align:center}
+.pace{margin-top:18px;font-size:15px}.pace label{display:block;color:var(--mut);margin-bottom:6px}
+.pace p{margin:8px 0 0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero"><div class="wrap">
+<h1>Learn AWS from your first login to production architecture</h1>
+<figure class="pic">
+<svg viewBox="0 -20 680 450" role="img" aria-label="Architecture you will be able to build: users reach Route 53 and CloudFront, which serves an S3 bucket and an application load balancer in a VPC in the Mumbai Region. The load balancer feeds an Auto Scaling group of EC2 servers in two Availability Zones, backed by an RDS primary and standby. A server sends work to an SQS queue, a Lambda function processes it and calls Bedrock, and CloudWatch watches everything.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<path class="ln" d="M170 196V152H250V4H597V60"/>
+<rect class="box" x="262" y="18" width="402" height="402" rx="14" style="fill:var(--bg)"/>
+<text x="278" y="42" font-size="14" font-weight="600">Region ap-south-1 · Mumbai</text>
+<rect class="dash" x="278" y="54" width="250" height="312" rx="10"/>
+<text x="292" y="74" class="sub">VPC 10.0.0.0/16</text>
+<rect class="dash" x="292" y="138" width="104" height="220" rx="8"/><text x="302" y="157" class="sub">AZ a</text>
+<rect class="dash" x="408" y="138" width="104" height="220" rx="8"/><text x="418" y="157" class="sub">AZ b</text>
+<g><rect class="sh" x="24" y="196" width="66" height="44" rx="4"/><rect class="n" x="20" y="190" width="66" height="44" rx="4"/><path d="M10 244h86l-8 10H18z" class="n"/><text x="53" y="278" text-anchor="middle" font-size="14">Users</text></g>
+<path class="ln" d="M80 188L118 120" style="stroke-dasharray:4 4"/>
+<path class="ln" d="M92 216L118 218"/>
+<g><rect class="sh" x="108" y="74" width="110" height="46" rx="8"/><rect class="n" x="104" y="70" width="110" height="46" rx="8"/><text x="116" y="91" font-size="14" font-weight="600">Route 53</text><text x="116" y="107" class="sub">DNS</text><g class="lv"><circle cx="210" cy="72" r="11"/><text x="210" y="76">2</text></g></g>
+<g><rect class="sh" x="124" y="200" width="118" height="46" rx="8"/><rect class="n" x="120" y="196" width="118" height="46" rx="8"/><text x="134" y="217" font-size="14" font-weight="600">CloudFront</text><text x="134" y="233" class="sub">CDN at the edge</text><g class="lv"><circle cx="236" cy="198" r="11"/><text x="236" y="202">2</text></g></g>
+<path class="ln" d="M240 212L298 112"/>
+<g><rect class="sh" x="304" y="88" width="206" height="40" rx="8"/><rect class="n" x="300" y="84" width="206" height="40" rx="8"/><text x="314" y="109" font-size="14" font-weight="600">Application Load Balancer</text><g class="lv"><circle cx="504" cy="86" r="11"/><text x="504" y="90">3</text></g></g>
+<rect class="dash" x="298" y="168" width="212" height="58" rx="8" style="stroke:var(--accent)"/>
+<text x="304" y="244" class="sub">Auto Scaling group</text>
+<path class="ln" d="M370 124L350 170"/><path class="ln" d="M440 124L462 170"/>
+<g><rect class="sh" x="310" y="180" width="80" height="38" rx="6"/><rect class="n" x="306" y="176" width="80" height="38" rx="6"/><text x="320" y="200" font-size="14" font-weight="600">EC2</text><g class="lv"><circle cx="382" cy="178" r="11"/><text x="382" y="182">2</text></g></g>
+<g><rect class="sh" x="426" y="180" width="80" height="38" rx="6"/><rect class="n" x="422" y="176" width="80" height="38" rx="6"/><text x="436" y="200" font-size="14" font-weight="600">EC2</text></g>
+<path class="ln" d="M346 216L346 290"/><path class="ln" d="M456 216L376 290"/>
+<g><rect class="sh" x="308" y="296" width="84" height="44" rx="6"/><rect class="n" x="304" y="292" width="84" height="44" rx="6"/><text x="314" y="311" font-size="14" font-weight="600">RDS</text><text x="314" y="327" class="sub">primary</text><g class="lv"><circle cx="384" cy="294" r="11"/><text x="384" y="298">2</text></g></g>
+<g><rect class="sh" x="424" y="296" width="84" height="44" rx="6"/><rect class="n" x="420" y="292" width="84" height="44" rx="6"/><text x="430" y="311" font-size="14" font-weight="600">RDS</text><text x="430" y="327" class="sub">standby</text></g>
+<path class="ln" d="M390 322L418 322" style="marker-start:url(#ah)"/>
+<path class="ln" d="M504 196L544 162"/>
+<g><rect class="sh" x="550" y="66" width="98" height="44" rx="8"/><rect class="n" x="546" y="62" width="98" height="44" rx="8"/><text x="558" y="82" font-size="14" font-weight="600">S3</text><text x="558" y="98" class="sub">static files</text><g class="lv"><circle cx="640" cy="64" r="11"/><text x="640" y="68">2</text></g></g>
+<g><rect class="sh" x="550" y="142" width="98" height="44" rx="8"/><rect class="n" x="546" y="138" width="98" height="44" rx="8"/><text x="558" y="158" font-size="14" font-weight="600">SQS</text><text x="558" y="174" class="sub">queue</text><g class="lv"><circle cx="640" cy="140" r="11"/><text x="640" y="144">3</text></g></g>
+<path class="ln" d="M595 182L595 212"/>
+<g><rect class="sh" x="550" y="218" width="98" height="44" rx="8"/><rect class="n" x="546" y="214" width="98" height="44" rx="8"/><text x="558" y="234" font-size="14" font-weight="600">Lambda</text><text x="558" y="250" class="sub">worker</text><g class="lv"><circle cx="640" cy="216" r="11"/><text x="640" y="220">4</text></g></g>
+<path class="ln" d="M595 258L595 288"/>
+<g><rect class="sh" x="550" y="294" width="98" height="44" rx="8"/><rect class="n" x="546" y="290" width="98" height="44" rx="8"/><text x="558" y="310" font-size="14" font-weight="600">Bedrock</text><text x="558" y="326" class="sub">AI models</text><g class="lv"><circle cx="640" cy="292" r="11"/><text x="640" y="296">6</text></g></g>
+<g><rect class="sh" x="282" y="382" width="366" height="30" rx="6"/><rect class="n" x="278" y="378" width="366" height="30" rx="6"/><text x="292" y="398" font-size="14" font-weight="600">CloudWatch + CloudTrail <tspan class="sub" font-weight="400">watching it all</tspan></text><g class="lv"><circle cx="640" cy="380" r="11"/><text x="640" y="384">3</text></g></g>
+</svg>
+<figcaption>By the end you will design, build and run all of this yourself. The small number on each part is the level that teaches it.</figcaption>
+</figure>
+<aside>
+<p class="intro">32 lessons in six levels. Every lesson starts with an everyday story, explains the idea simply, solves it step by step, gives you the patterns to remember, then a hands-on lab with copyable commands, a bill check and a short quiz.</p>
+<div class="figs">
+<div><b>32</b><span>lessons, each with a lab</span></div>
+<div><b>6</b><span>levels, beginner to advanced</span></div>
+<div><b id="f-hours"></b><span>hours of study and labs</span></div>
+<div><b id="f-prog"></b><span id="f-prog-l">lessons completed</span></div>
+</div>
+<a class="cta" id="cta" href="#cloud-basics">Start lesson 1</a>
+<div class="pace"><label for="pace">Time you can give each week</label>
+<select id="pace"><option value="3">3 hours a week</option><option value="5">5 hours a week</option><option value="7" selected>7 hours a week (1 a day)</option><option value="10">10 hours a week</option><option value="14">14 hours a week</option></select>
+<p id="pace-out"></p></div>
+</aside>
+</div></section>
+
+<style>
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 32px;align-items:end;margin-bottom:20px}
+.rhead h2{font-size:clamp(30px,3.6vw,44px)}
+.rhead p{margin:0;color:var(--mut);max-width:62ch}
+.fmt{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fmt li{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.fmt li+li::before{content:"→ ";color:var(--accent)}
+.lvl{border-top:1px solid var(--rule);padding-block:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px}
+.lvl h3{font-size:clamp(24px,2.6vw,32px)}
+.lvl header p{color:var(--mut);margin:0 0 14px}
+.lp span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.ls{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ls a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 28px;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
+.ls a:hover{background:var(--soft)}
+.no{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;color:var(--accent)}
+.lt b{display:block;font-weight:600}
+.lt small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.mn{font-size:14px;color:var(--mut);white-space:nowrap}
+.ck{width:26px;height:26px;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-items:center;font-size:14px}
+.ck.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.empty{color:var(--mut)}
+@media(max-width:820px){.lvl,.rhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ls a{grid-template-columns:1.6em minmax(0,1fr) 26px}.mn{display:none}}
+</style>
+<section class="band" id="roadmap" style="padding-top:0"><div class="wrap">
+<div class="rhead"><div><h2>The roadmap</h2><p>Take the levels in order: later labs reuse what you built earlier. Inside a level, the lessons are ordered too.</p></div>
+<div><label class="tag" for="search">Find a lesson</label><input type="search" id="search" placeholder="Try queue, VPC, Bedrock" autocomplete="off"></div></div>
+<p class="tag">How every lesson works</p>
+<ol class="fmt"><li>The story</li><li>Explained simply</li><li>Step by step</li><li>Patterns to remember</li><li>Hands-on lab</li><li>Watch your bill</li><li>Check yourself</li></ol>
+<div id="levels"></div>
+</div></section>
+
+<style>
+.deep{background:var(--deep);color:#fff}
+.deep a{color:#fff}
+.deep .tag{color:#c6d7f2}
+.deep h2{font-size:clamp(30px,3.6vw,44px)}
+.deep .lead{max-width:66ch;color:#dbe5f5;margin:0}
+.route{list-style:none;margin:28px 0 36px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.route li{background:rgba(255,255,255,.09);border-radius:10px;padding:16px}
+.route .st{font-family:"Libre Caslon Text",Georgia,serif;font-size:30px;line-height:1}
+.route b{display:block;margin:8px 0 2px;line-height:1.3}
+.route i{font-style:normal;font-size:13px;color:#c6d7f2}
+.route p{margin:6px 0 0;font-size:14px;color:#e6edf8}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+.clist h3{font-size:22px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:8px;margin-bottom:6px}
+.clist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;min-height:44px;cursor:pointer}
+.clist input{width:20px;height:20px;margin-top:3px;accent-color:#9cc0ff;flex:none}
+.clist small{display:block;color:#d0ddf1;font-size:13px}
+.note{font-size:14px;color:#d0ddf1;margin-top:28px;max-width:80ch}
+@media(max-width:1000px){.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.route{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band deep" id="certs"><div class="wrap">
+<h2>Certifications that match the levels</h2>
+<p class="lead">Certifications prove what you learned to employers. This route suits someone heading into AI engineering on AWS. Tick the ones you already hold; your ticks stay in this browser.</p>
+<ol class="route" id="route"></ol>
+<div class="clist" id="clist"></div>
+<p class="note">List checked against aws.amazon.com/certification in December 2026. Machine Learning – Specialty retired in March 2026. Exam versions change often, so confirm the current version and price before you book.</p>
+</div></section>
+
+<style>
+.tw{overflow-x:auto;margin-top:20px}
+.map{width:100%;border-collapse:collapse}
+.map th,.map td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.map th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+.map td:nth-child(2){font-weight:600;color:var(--accent)}
+.map td:nth-child(3){color:var(--mut);font-size:15px}
+@media(max-width:600px){.map td,.pats td{border:0;padding:3px 0;padding-inline-start:8em}.map tr,.pats tr{border-bottom:1px solid var(--rule)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
+.two h2{font-size:clamp(30px,3.6vw,44px)}
+.two .lead{color:var(--mut);margin:0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="azure"><div class="wrap two">
+<div><h2>Coming from Azure or Power Platform?</h2><p class="lead">Most ideas carry over; mainly the names change. Use this map to translate what you already know, then learn the differences in the lessons.</p></div>
+<div class="tw"><table class="map stack"><thead><tr><th>Microsoft</th><th>AWS</th><th>Worth knowing</th></tr></thead><tbody id="maprows"></tbody></table></div>
+</div></section>
+
+<style>
+.safe{background:var(--soft)}
+.facts{list-style:none;margin:16px 0 0;padding:0}
+.facts li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.facts b{color:var(--accent)}
+.chk{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--rule);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.chk small{display:block;color:var(--mut);font-size:14px}
+.trap{margin-top:20px;background:var(--wbg);border-radius:10px;padding:14px 18px}
+.trap b{color:var(--warn)}
+</style>
+<section class="band safe" id="safety"><div class="wrap two">
+<div><h2>Before you build: stay safe and spend nothing</h2><p class="lead">How the AWS Free Tier works for new accounts, as of December 2026.</p>
+<ul class="facts">
+<li><b>$100 in credits</b> at sign-up, plus up to <b>$100 more</b> for trying key services.</li>
+<li>The <b>Free plan</b> lasts up to 6 months, or until the credits run out, whichever comes first. After that the account closes unless you upgrade, and you have 90 days to upgrade and get it back.</li>
+<li>Credits expire 12 months after sign-up. A payment card is still required.</li>
+<li>Accounts opened before 15 July 2025 keep the older 12-month Free Tier.</li>
+<li>Joining an AWS Organization or setting up Control Tower moves the account to the Paid plan, and its remaining credits expire at once.</li>
+<li>More than 30 services also have always-free monthly allowances.</li>
+</ul></div>
+<div><p class="tag">Day-one checklist (saved in this browser)</p><ul class="chk" id="chk"></ul>
+<p class="trap"><b>The usual surprise bills:</b> NAT gateways, idle load balancers, public IPv4 addresses, RDS databases left running, Fargate services, and OpenSearch Serverless vector stores. Each one bills by the hour even when nobody uses it.</p></div>
+</div></section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 32px;margin:20px 0 0}
+.gl div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.gl dt{font-weight:600}
+.gl dd{margin:2px 0 0;color:var(--mut);font-size:15px}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 32px;align-items:end}
+.gtop h2{font-size:clamp(30px,3.6vw,44px);margin:0}
+@media(max-width:820px){.gtop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="glossary"><div class="wrap">
+<div class="gtop"><h2>Glossary</h2><div><label class="tag" for="gq">Filter terms</label><input type="search" id="gq" placeholder="Type a word" autocomplete="off"></div></div>
+<dl class="gl" id="gl"></dl>
+</div></section>
+
+</div>
+
+<style>
+.lgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:84px;font-size:14px}
+.rail ol{list-style:none;padding:0;margin:0 0 16px}
+.rail a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.35}
+.rail a:hover{background:var(--soft)}
+.rail a.cur{background:var(--soft);font-weight:600;color:var(--accent)}
+.rail .btn{display:inline-flex;padding:10px 16px;color:var(--accent)}
+@media(max-width:1000px){.lgrid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+.lbody{max-width:780px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:12px}
+.crumb a{padding:6px 0}
+.lbody h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05}
+.lbody h2{font-size:26px;margin:40px 0 14px;padding-top:26px;border-top:1px solid var(--rule)}
+.lbody h3{font-size:20px;margin-top:22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--mut);margin-bottom:6px}
+.goal{font-size:18px;margin:6px 0 20px}
+.story{background:var(--soft);border-radius:12px;padding:20px 22px;font-size:17px;margin:0}
+.keys{padding-left:20px}.keys li{margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps p{margin:0 0 6px}
+.pats{width:100%;border-collapse:collapse}
+.pats th,.pats td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.pats th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+.pats td:nth-child(2){font-weight:600;color:var(--accent)}
+@media(max-width:600px){.pats td{border:0;padding:3px 0;padding-inline-start:8em}.pats tr{border-bottom:1px solid var(--rule)}}
+.code{position:relative;margin:10px 0;background:var(--cbg);border:1px solid var(--rule);border-radius:8px}
+.code pre{margin:0;padding:14px 16px;padding-top:44px}
+.copy{position:absolute;top:6px;right:6px;min-height:34px;padding:4px 12px;border:1px solid var(--rule);background:var(--card);border-radius:6px;cursor:pointer;font-size:14px}
+details{margin:8px 0;border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:28px}
+.bill{background:var(--wbg);border-radius:12px;padding:16px 20px;margin:0}
+.bill b{color:var(--warn)}
+.q{margin:20px 0}
+.qq{font-weight:600;margin:0 0 6px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;margin:6px 0;border:1px solid var(--rule);border-radius:8px;background:var(--card);cursor:pointer;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--accent);background:var(--soft);font-weight:600}
+.opt.right::after{content:"\2003✓ correct";color:var(--accent)}
+.opt.wrong{border-color:var(--warn);background:var(--wbg)}
+.opt.wrong::after{content:"\2003your answer";color:var(--warn);font-size:14px}
+.why{margin:6px 0 0;padding:10px 14px;border-radius:8px;background:var(--soft)}
+.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.solid{background:var(--accent);color:var(--on)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.calc{background:var(--soft);border-radius:12px;padding:16px 18px;margin:10px 0}
+.calc label{font-weight:600;display:block;margin-bottom:6px}
+.calc input{max-width:280px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 20px;margin-top:12px}
+.cout div{border-top:1px solid var(--rule);padding-top:6px}
+.cout span{display:block;font-size:13px;color:var(--mut)}
+.cout b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
+.cwarn{color:var(--warn);font-size:14px;margin:8px 0 0}
+</style>
+<main id="lesson" hidden><div class="band"><div class="wrap lgrid"><nav id="rail" class="rail" aria-label="Lessons in this level"></nav><article id="lbody" class="lbody"></article></div></div></main>
+
+<style>
+.foot{background:var(--deep);color:#e6edf8;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px}
+.foot a{color:#fff}
+.foot ul{margin:0;padding-left:18px}.foot li{margin:4px 0}
+.foot p{margin:0 0 10px;max-width:70ch}
+@media(max-width:820px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot"><div class="wrap">
+<div><p><b>An independent study guide, not an official AWS site.</b> Free Tier rules and the certification list were checked against aws.amazon.com in December 2026. AWS changes quickly, so confirm prices and limits on the official pages before you rely on them.</p>
+<p>Your progress, ticks and quiz answers are saved only in this browser on this device.</p></div>
+<div><p class="tag" style="color:#c6d7f2">Official sources</p><ul>
+<li><a href="https://aws.amazon.com/free/">AWS Free Tier</a></li>
+<li><a href="https://aws.amazon.com/certification/">AWS Certification</a></li>
+<li><a href="https://skillbuilder.aws/">AWS Skill Builder</a></li>
+<li><a href="https://docs.aws.amazon.com/">AWS documentation</a></li>
+</ul></div>
+</div></footer>
+<script>
+const LEVELS=[
+{n:1,name:"Cloud foundations",tier:"Beginner",blurb:"What the cloud is, how AWS is laid out, and how to use an account without surprise bills."},
+{n:2,name:"Core building blocks",tier:"Beginner",blurb:"Servers, storage, databases and networks: the parts almost every app is made of."},
+{n:3,name:"Reliable, observable apps",tier:"Intermediate",blurb:"Survive failures, absorb traffic spikes, decouple with queues and know when something breaks."},
+{n:4,name:"Serverless and containers",tier:"Intermediate",blurb:"Run code without managing servers, orchestrate workflows and ship containers."},
+{n:5,name:"Automation, security and scale",tier:"Advanced",blurb:"Work like a professional cloud team: code, pipelines, many accounts, strong security and controlled cost."},
+{n:6,name:"Data, AI and architecture",tier:"Advanced",blurb:"Query a data lake, build generative AI apps with Bedrock, design whole systems and finish three capstones."}
+];
+
+const LESSONS=[
+/* ---------------- LEVEL 1 ---------------- */
+{id:"cloud-basics",lv:1,t:"What the cloud really is",min:40,
+goal:"Explain cloud computing, the service models and who secures what.",
+sc:"You bake cakes at home and sell them. At Diwali, orders jump ten times, so you would need a much bigger oven for one week a year. Buying it means paying for it all year. Renting a commercial kitchen by the hour means you pay only during the rush. AWS is that rentable kitchen, but for computers.",
+key:[
+"<b>Cloud computing</b> means renting computing power, storage, databases and even AI models over the internet, and paying only for what you use, instead of buying hardware.",
+"AWS lists six benefits: trade upfront cost for variable cost, benefit from massive economies of scale, stop guessing capacity, increase speed and agility, stop spending money running data centres, and go global in minutes.",
+"<b>IaaS</b>: you rent the server (EC2). <b>PaaS</b>: you bring code and AWS runs the platform (Elastic Beanstalk). <b>Serverless</b>: you bring a function and AWS runs everything else (Lambda). <b>SaaS</b>: you just use finished software.",
+"<b>Shared responsibility model</b>: AWS secures <i>the cloud</i> (buildings, hardware, network, hypervisor). You secure what you put <i>in</i> the cloud (data, users, permissions, network rules and, on EC2, the operating system).",
+"The more managed the service, the more AWS takes off your plate: on EC2 you patch the OS; on Lambda AWS does."],
+ht:"Decide how something should run in the cloud",
+how:["List what the app needs: compute, storage, database, network.","Ask how the load changes. Spiky or unknown load is where cloud elasticity pays off most.","Pick the most managed option that still fits: Lambda before EC2, RDS before a database you install yourself.","Write down who patches and secures each piece, using the shared responsibility split."],
+pat:[["Traffic is spiky or unpredictable","Elastic resources that scale out and back in"],["You don't want to patch servers","Managed or serverless services (RDS, Lambda, Fargate)"],["A legacy app must move as it is, fast","Rehost it on EC2 first, modernise later"]],
+lab:[["Open the AWS console home page and use the search bar to find EC2, S3, IAM and Lambda. Notice the Region selector at the top right; the next lesson explains it."],
+["Open the AWS Pricing Calculator (calculator.aws). Price one small Linux server running 24 hours a day, then the same server for 8 hours a day. That difference is pay-as-you-go in one picture."],
+["For EC2, S3 and Lambda, write down who patches the operating system.",null,"EC2: you. S3: AWS (there is no OS for you to see). Lambda: AWS."]],
+cost:"Nothing in this lesson costs money. Looking around the console and using the Pricing Calculator are free.",
+quiz:[["Under the shared responsibility model, who patches the guest operating system on an EC2 instance?",["AWS","The customer","Both equally","The hardware vendor"],1,"EC2 is infrastructure as a service: AWS looks after hardware and the hypervisor, you look after the OS and everything above it."],
+["Your shop's traffic triples for two weeks a year. Which cloud benefit helps most?",["Stop guessing capacity","Go global in minutes","Economies of scale","Trade CapEx for a fixed contract"],0,"You add capacity for the peak and remove it afterwards, instead of buying for the peak all year."]],
+doc:["What is cloud computing?","https://aws.amazon.com/what-is-cloud-computing/"]},
+
+{id:"global-infra",lv:1,t:"Regions, Availability Zones and edge locations",min:35,
+goal:"Choose a Region and understand why apps run across Availability Zones.",
+sc:"Your bakery now has customers in Mumbai and Delhi. If your only kitchen floods, nobody gets cake. A smart owner runs two kitchens across town on different power lines. AWS does the same: every Region contains several separate groups of data centres called Availability Zones.",
+key:[
+"A <b>Region</b> is a geographic area, such as <code>ap-south-1</code> (Mumbai), with its own services and prices. Your data stays in the Region you choose unless you move it.",
+"Each Region has at least three <b>Availability Zones (AZs)</b>: one or more data centres with independent power, cooling and networking, linked by fast private fibre.",
+"<b>Edge locations</b> are many smaller sites that CloudFront and Route 53 use to answer users from nearby.",
+"Some services are global (IAM, Route 53, CloudFront). Most are regional (EC2, RDS, S3 buckets).",
+"Local Zones and Wavelength Zones put compute even closer to users when you need very low latency."],
+ht:"Choose a Region with four questions",
+how:["Compliance: must the data stay in a country? Data residency rules come first.","Latency: where are most users? Pick the closest Region.","Services: is every service you need available there? Check the regional services list.","Price: the same service can cost different amounts in different Regions."],
+pat:[["One data centre failing must not take the app down","Run across at least two AZs"],["A whole Region outage must not take the app down","Multi-Region with Route 53 failover (costs more)"],["Users are worldwide and pages feel slow","CloudFront at the edge"]],
+lab:[["In the console, switch the Region to Asia Pacific (Mumbai). Open EC2 and notice that resources belong to a Region: switching Region hides them."],
+["Open CloudShell (the terminal icon in the console's top bar) and list the AZs in your Region:","aws ec2 describe-availability-zones --region ap-south-1 \\\n  --query \"AvailabilityZones[].ZoneName\" --output table"],
+["List every Region enabled for your account:","aws ec2 describe-regions --query \"Regions[].RegionName\" --output text"]],
+cost:"Free. CloudShell has no extra charge.",
+quiz:[["What is an Availability Zone?",["A country where AWS operates","One or more separate data centres inside a Region, with independent power and networking","A CDN cache location","A billing boundary"],1,"AZs are isolated from each other so one failing does not take the others down."],
+["Which of these is a global service rather than a regional one?",["Amazon EC2","Amazon RDS","AWS IAM","Amazon EBS"],2,"IAM users, roles and policies apply across every Region in the account."]],
+doc:["AWS global infrastructure","https://aws.amazon.com/about-aws/global-infrastructure/"]},
+
+{id:"account-setup",lv:1,t:"Open your account safely",min:45,
+goal:"Create an account, lock down the root user and set a spending alarm before building anything.",
+sc:"When you move into a new flat, before carrying in the furniture you change the locks and fit a smoke alarm. Your AWS account is the flat, MFA is the new lock, and a budget alert is the smoke alarm for your money.",
+key:[
+"New accounts get $100 in Free Tier credits at sign-up and can earn up to $100 more. You choose a <b>Free plan</b> or a <b>Paid plan</b>; the Free plan lasts up to 6 months or until the credits run out.",
+"The <b>root user</b> (your sign-up email) can do everything, including closing the account. Use it only for a few account-level tasks and protect it with MFA.",
+"For daily work, sign in as a separate admin identity from <b>IAM Identity Center</b> (or an IAM user while you are learning).",
+"<b>AWS Budgets</b> emails you when spend or forecast passes a limit. The zero-spend template alerts on the first cent.",
+"Pick one home Region for all your labs so you never lose track of what is running where."],
+ht:"Day-one setup, in order",
+how:["Sign up at aws.amazon.com/free and choose the Free plan while learning.","Turn on MFA for the root user: account menu → Security credentials → Assign MFA device. An authenticator app is fine.","Do not create access keys for the root user.","Billing and Cost Management → Budgets → Create budget → Zero spend or Monthly cost template, with your email.","Enable IAM Identity Center, create a user for yourself with the AdministratorAccess permission set, and use that sign-in from now on.","Choose a home Region, for example ap-south-1, and do every lab there."],
+pat:[["Learning and experimenting","Free plan plus a zero-spend budget"],["Building something for real users","Paid plan, budgets and Cost Anomaly Detection"],["Someone asks for the root password","Never share it; create a scoped identity instead"]],
+lab:[["Do the six setup steps above in the console."],
+["In CloudShell, confirm which identity you are using. The ARN should show your admin identity, not root:","aws sts get-caller-identity"]],
+cost:"The setup is free. On the Paid plan, usage beyond your credits is charged to your card, which is why the budget alert comes first.",
+quiz:[["What should you do first after creating an AWS account?",["Create root access keys","Enable MFA on the root user","Launch an EC2 instance","Join an AWS Organization"],1,"Locking down the root user protects everything else."],
+["When does the Free plan end?",["After 12 months","After 6 months or when the credits run out, whichever comes first","Never","After 30 days"],1,"The Free plan is time- and credit-limited; credits themselves expire 12 months after sign-up."]],
+doc:["AWS Free Tier","https://aws.amazon.com/free/"]},
+
+{id:"iam",lv:1,t:"IAM: who can do what",min:60,
+goal:"Give people and programs exactly the permissions they need, and no more.",
+sc:"Think of an office building. Employees carry ID cards (users). Each department shares the same access rules (groups). A visitor gets a temporary badge for one floor (a role). And a rulebook says which doors each badge opens (policies).",
+key:[
+"Every request has a <b>principal</b> (who), an <b>action</b> (<code>s3:GetObject</code>), a <b>resource</b> (a bucket's ARN) and optional <b>conditions</b> (only with MFA, only from this IP).",
+"<b>Users</b> are long-term identities, <b>groups</b> bundle permissions for users, and <b>roles</b> are assumed temporarily and hand out short-lived credentials.",
+"Code running on AWS (EC2, Lambda, ECS) should always use a role, never stored access keys.",
+"How AWS decides: everything is denied by default, an explicit Allow grants, and an explicit Deny always wins.",
+"<b>Least privilege</b>: start small and add only what is needed. IAM Access Analyzer can generate a policy from real activity."],
+ht:"Give a Lambda function read-only access to one bucket",
+how:["Identify the principal: the Lambda function, so it needs a role.","Identify the actions: only <code>s3:GetObject</code> (add <code>s3:ListBucket</code> if it must list).","Identify the resource: <code>arn:aws:s3:::my-reports-bucket/*</code>.","Write the policy, attach it to the role, and set that role as the function's execution role.","Test it; if something is denied, CloudTrail shows exactly which call failed."],
+pat:[["Code running on AWS needs permissions","IAM role with temporary credentials"],["People need to sign in","IAM Identity Center single sign-on, never shared logins"],["Something must never happen, whatever else is allowed","Explicit Deny (or an SCP across accounts)"]],
+lab:[["Read this policy and say what it allows:","{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::my-reports-bucket/*\"\n  }]\n}","It lets the principal read (download) objects from my-reports-bucket only. It cannot list, upload or delete, and it has no access to any other bucket."],
+["IAM → Roles → Create role → AWS service → EC2. Attach AmazonS3ReadOnlyAccess and name it ec2-s3-read. You will attach it to a server in Level 2."],
+["Open the IAM policy simulator, choose the ec2-s3-read role and test s3:DeleteObject. It should be denied."],
+["List the roles in your account:","aws iam list-roles --query \"Roles[].RoleName\" --output table"]],
+cost:"IAM is free.",
+quiz:[["What is the safest way to give an EC2 instance access to S3?",["Store access keys in a config file","Attach an IAM role to the instance","Use the root user's keys","Make the bucket public"],1,"A role gives the instance short-lived credentials that rotate automatically."],
+["One policy allows <code>s3:*</code>; another explicitly denies <code>s3:DeleteObject</code>. Can the user delete objects?",["Yes, Allow wins","No, an explicit Deny always wins","Only in us-east-1","Only with MFA"],1,"Deny beats Allow every time."]],
+doc:["IAM User Guide","https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"]},
+
+{id:"cli",lv:1,t:"Console, CLI and CloudShell",min:45,
+goal:"Run AWS from the command line with short-lived credentials.",
+sc:"The console is like ordering at a counter: easy, but slow if you have fifty orders. The CLI is sending a written order list: fast, repeatable, and you can reuse it tomorrow.",
+key:[
+"Three ways in: the web <b>console</b> (clicks), the <b>AWS CLI v2</b> (commands) and <b>SDKs</b> (code in Python, C#/.NET, JavaScript, Java, Go and more).",
+"<b>CloudShell</b> is a browser terminal that is already signed in as you, with the CLI installed. It is perfect for labs.",
+"On your own laptop, use <code>aws configure sso</code> for short-lived credentials instead of long-term access keys.",
+"<b>Profiles</b> switch between accounts or roles: <code>--profile dev</code> or <code>export AWS_PROFILE=dev</code>.",
+"<code>--query</code> filters output with JMESPath, and <code>--output table|json|text</code> changes the format."],
+ht:"Set up the CLI on your laptop",
+how:["Install AWS CLI v2 for your operating system.","Run <code>aws configure sso</code>, paste your Identity Center start URL and Region, pick the account and role, and name the profile.","When the session expires, run <code>aws sso login --profile my-dev</code>.","Test with <code>aws sts get-caller-identity --profile my-dev</code>."],
+pat:[["One-off exploration","Console or CloudShell"],["Repeatable steps, scripts, CI","CLI with profiles, or SDK code"],["Infrastructure that must be rebuilt exactly","Infrastructure as Code (Level 5)"]],
+lab:[["Set up a profile and check who you are:","aws --version\naws configure sso\naws sso login --profile my-dev\naws sts get-caller-identity --profile my-dev"],
+["Filter and format output, and set a default profile for this terminal:","aws ec2 describe-regions --query \"Regions[].RegionName\" --output table\nexport AWS_PROFILE=my-dev"]],
+cost:"The CLI is free; you pay only for what your commands create.",
+quiz:[["What is the recommended way to get CLI credentials on your laptop?",["Root access keys","IAM Identity Center through aws configure sso","Copy a teammate's keys","Hard-code keys in scripts"],1,"SSO gives temporary credentials, so nothing long-lived sits on your disk."],
+["What does <code>--query</code> do?",["Changes the Region","Filters the JSON response with a JMESPath expression","Runs SQL on S3","Turns on debug logging"],1,"It trims the response down to the fields you care about."]],
+doc:["AWS CLI User Guide","https://docs.aws.amazon.com/cli/latest/userguide/"]},
+
+{id:"pricing",lv:1,t:"How AWS pricing works",min:45,
+goal:"Estimate costs and know the levers that shrink a bill.",
+sc:"Getting to work: you can take an auto every day (On-Demand), buy a monthly metro pass (a Savings Plan), or grab a cheap standby seat that might be given away (Spot). Same trip, very different bills.",
+key:[
+"Three things drive most bills: compute time, storage per GB-month, and data transferred <i>out</i> to the internet. Data coming in is usually free.",
+"<b>On-Demand</b>: no commitment. <b>Savings Plans</b> and Reserved Instances: commit for 1 or 3 years for big discounts. <b>Spot</b>: spare capacity at up to 90% off, which AWS can take back with a 2-minute warning.",
+"Tools: <b>Pricing Calculator</b> before you build, <b>Cost Explorer</b> after, <b>Budgets</b> for alerts and <b>Cost Anomaly Detection</b> for unusual spend.",
+"Tags such as <code>project=aws-learning</code>, once activated as cost allocation tags, show cost per project.",
+"Beginner traps: NAT gateways, idle load balancers, public IPv4 addresses, unattached EBS volumes and forgotten databases."],
+ht:"Estimate a small web app",
+how:["List the resources: 2 small EC2 servers, 1 load balancer, 1 small RDS database, 50 GB in S3.","Add each one to the Pricing Calculator for your Region.","Add data transfer out with a sensible monthly guess.","Compare On-Demand with a 1-year Compute Savings Plan.","Set a budget at your estimate plus 20%."],
+pat:[["Steady 24-hour workload","Savings Plans"],["Batch jobs that can stop and restart","Spot Instances"],["Unknown or spiky load","On-Demand with auto scaling, or serverless"]],
+lab:[["Build the estimate above in the Pricing Calculator and save the share link."],
+["Billing and Cost Management → Cost Explorer: group by Service for the last 7 days."],
+["Activate a cost allocation tag called project. From now on, tag every lab resource project=aws-learning."]],
+cost:"Cost Explorer in the console is free; its API charges a small fee per request.",
+quiz:[["Which pricing option suits a nightly batch job that can be interrupted and restarted?",["On-Demand","Spot Instances","Dedicated Hosts","3-year Reserved Instances"],1,"Spot is the cheapest option for work that tolerates interruption."],
+["Which data transfer is usually free?",["Data out to the internet","Data into AWS from the internet","Data between Regions","Data through a NAT gateway"],1,"Inbound transfer is generally free; outbound and cross-Region transfer are charged."]],
+doc:["AWS Pricing Calculator","https://calculator.aws/"]},
+
+/* ---------------- LEVEL 2 ---------------- */
+{id:"ec2",lv:2,t:"EC2: your first server",min:75,
+goal:"Launch, reach and terminate a web server.",
+sc:"You need a computer to run your shop's website, but you don't want to buy one. EC2 rents you a computer in minutes. You choose its size the way you'd choose a vehicle: a small hatchback for testing, a truck for heavy work.",
+key:[
+"An <b>AMI</b> is the disk image the instance starts from: Amazon Linux 2023, Ubuntu, Windows Server and others.",
+"The <b>instance type</b> sets the size: family, generation and size, e.g. <code>t3.micro</code> (burstable), <code>m7i.large</code> (general purpose), <code>c7g</code> (compute, Graviton Arm chips), <code>r7i</code> (memory).",
+"A <b>security group</b> is the firewall around the instance. Open only the ports you need.",
+"<b>User data</b> is a script that runs on first boot, so software installs itself.",
+"Connect with <b>EC2 Instance Connect</b> or <b>Session Manager</b> instead of opening SSH to the whole internet.",
+"<b>Stop</b> means you pay only for storage; <b>terminate</b> deletes the instance."],
+ht:"Launch a web server",
+how:["EC2 → Launch instance. Name it web-1.","AMI: Amazon Linux 2023. Type: a free-tier eligible type such as t3.micro (the console marks eligible types).","Key pair: you can proceed without one if you will use Instance Connect.","Network: default VPC, auto-assign public IP on. Security group: allow HTTP (port 80) from anywhere.","Advanced details → User data: paste the script from the lab.","Launch, wait for Running, then open http://PUBLIC-IP in your browser."],
+pat:[["You need full OS control or legacy software","EC2"],["You just want to run code when events happen","Lambda instead (Level 4)"],["Steady workload where cost matters","Graviton instance types plus a Savings Plan"]],
+lab:[["User data script for Amazon Linux 2023:","#!/bin/bash\ndnf install -y nginx\necho \"<h1>Hello from $(hostname -f)</h1>\" > /usr/share/nginx/html/index.html\nsystemctl enable --now nginx"],
+["The same launch from the CLI. Save the script as userdata.sh and replace the security group ID with yours:","aws ec2 run-instances \\\n  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \\\n  --instance-type t3.micro \\\n  --security-group-ids sg-0123456789abcdef0 \\\n  --user-data file://userdata.sh \\\n  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=web-1},{Key=project,Value=aws-learning}]'"],
+["Optional: attach the ec2-s3-read role from the IAM lesson (Actions → Security → Modify IAM role)."],
+["Clean up when you are done:","aws ec2 terminate-instances --instance-ids i-0123456789abcdef0"]],
+cost:"A running instance bills every hour, and public IPv4 addresses are charged per hour too. Terminate the instance at the end of the lab.",
+quiz:[["What is user data used for?",["Storing user passwords","Running a script when the instance first boots","Billing information","Choosing the AZ"],1,"It automates setup so every new instance configures itself."],
+["You stop an EC2 instance that has an EBS root volume. What do you still pay for?",["Nothing","The instance hours","The EBS storage","Only the AMI licence"],2,"A stopped instance has no compute charge, but its volumes still occupy storage."]],
+doc:["Amazon EC2 documentation","https://docs.aws.amazon.com/ec2/"]},
+
+{id:"storage",lv:2,t:"Block, file and object storage",min:45,
+goal:"Pick EBS, EFS, instance store or S3 for a job.",
+sc:"Three ways to keep papers: a drawer fixed to your own desk (EBS), a shared filing cabinet the whole team opens at once (EFS), and a vast warehouse where every box has a label and you fetch it by name (S3).",
+key:[
+"<b>EBS</b> is block storage for one EC2 instance, like a hard disk, and lives in one AZ. Types: <code>gp3</code> (general SSD), <code>io2</code> (high IOPS), <code>st1</code>/<code>sc1</code> (throughput HDD).",
+"<b>Snapshots</b> back up EBS volumes and can be copied to other Regions.",
+"<b>Instance store</b> is very fast disk on the physical host; its data is lost when the instance stops.",
+"<b>EFS</b> is a managed NFS file system shared by many Linux instances across AZs, and it grows on its own. <b>FSx</b> covers Windows File Server, Lustre, NetApp ONTAP and OpenZFS.",
+"<b>S3</b> is object storage reached over HTTPS: practically unlimited, but not a disk to run a database on."],
+ht:"Choose storage with four questions",
+how:["Is it one server's operating system or database? Use EBS.","Do many servers need the same files at once? Use EFS (Linux) or FSx (Windows).","Is it files, images or backups reached by URL or API? Use S3.","Is it temporary scratch data? Instance store is fine."],
+pat:[["Database on EC2","EBS gp3 or io2"],["Shared uploads folder for an auto-scaled fleet","EFS, or better, S3"],["Images, logs, backups, data lake","S3"]],
+lab:[["List your volumes and their types:","aws ec2 describe-volumes \\\n  --query \"Volumes[].{ID:VolumeId,Type:VolumeType,GB:Size,State:State}\" --output table"],
+["Back up a volume with a snapshot (use a volume ID from the list):","aws ec2 create-snapshot --volume-id vol-0123456789abcdef0 --description \"lab backup\""]],
+cost:"EBS volumes bill for their full size even when the instance is stopped. Delete unused volumes and old snapshots.",
+quiz:[["Ten Linux servers in different AZs need the same shared folder. What fits?",["EBS","Instance store","EFS","S3 Glacier"],2,"EFS is built for many instances mounting one file system across AZs."],
+["What happens to instance store data when the instance stops?",["It is kept","It is lost","It moves to S3","It is copied to EBS"],1,"Instance store is ephemeral, so use it only for scratch data."]],
+doc:["Amazon EBS documentation","https://docs.aws.amazon.com/ebs/"]},
+
+{id:"s3",lv:2,t:"S3: storage for everything",min:60,
+goal:"Store, share, version and age out objects safely.",
+sc:"Picture a cloakroom with endless space. You hand over a bag and get a ticket (the key), and you can collect it from anywhere. For bags you rarely collect, you can choose a cheaper back room.",
+key:[
+"A <b>bucket</b> has a globally unique name and lives in one Region. An <b>object</b> is a file plus metadata, up to 5 TB, found by its <b>key</b> (a path-like name).",
+"<b>Block Public Access</b> is on by default; keep it on. Share files with presigned URLs or CloudFront instead of public buckets.",
+"Storage classes: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive.",
+"<b>Versioning</b> keeps old copies and protects against overwrites and deletes. <b>Lifecycle rules</b> move or expire objects automatically.",
+"Objects are encrypted at rest by default (SSE-S3). Use SSE-KMS when you need control over the key and an audit trail.",
+"S3 is designed for 99.999999999% (11 nines) durability."],
+ht:"Store app files safely",
+how:["Create a bucket in your Region and leave Block Public Access on.","Turn on versioning.","Upload files and hand out temporary access with presigned URLs.","Add a lifecycle rule: move logs to Glacier after 90 days and delete them after 365.","For a public website, put CloudFront in front (the Route 53 and CloudFront lesson)."],
+pat:[["Access pattern unknown or changing","S3 Intelligent-Tiering"],["Archive kept for years, almost never read","Glacier Deep Archive"],["Share a private file for 10 minutes","Presigned URL"]],
+lab:[["Create a bucket, upload a file, turn on versioning and make a 10-minute link:","BUCKET=aws-path-$RANDOM-$RANDOM\naws s3 mb s3://$BUCKET\necho \"hello s3\" > hello.txt\naws s3 cp hello.txt s3://$BUCKET/notes/hello.txt\naws s3 ls s3://$BUCKET --recursive\naws s3api put-bucket-versioning --bucket $BUCKET \\\n  --versioning-configuration Status=Enabled\naws s3 presign s3://$BUCKET/notes/hello.txt --expires-in 600"],
+["Open the presigned link in a browser. It works now and fails after 10 minutes."],
+["Clean up: in the S3 console select the bucket, choose Empty (this removes every version), then Delete. A versioned bucket cannot be deleted while old versions remain."]],
+cost:"S3 charges per GB-month, per request and for data out. A small lab costs almost nothing, but empty and delete lab buckets anyway.",
+quiz:[["How should you share one private file for 10 minutes?",["Make the bucket public","Presigned URL","Email your access keys","Turn off Block Public Access"],1,"A presigned URL grants time-limited access to one object without changing the bucket."],
+["Which class suits data kept for 7 years and almost never read?",["S3 Standard","Glacier Deep Archive","One Zone-IA","Instance store"],1,"Deep Archive is the cheapest class, with retrieval measured in hours."]],
+doc:["Amazon S3 User Guide","https://docs.aws.amazon.com/s3/"]},
+
+{id:"databases",lv:2,t:"Databases: RDS, Aurora and DynamoDB",min:70,
+goal:"Choose between relational and NoSQL, and use both.",
+sc:"A school register, with fixed columns and links between students and classes, is relational data: RDS. A giant coat-check where you fetch anything instantly by ticket number is key-value data: DynamoDB.",
+key:[
+"<b>RDS</b> runs managed MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Db2. AWS handles patching, backups and failover.",
+"<b>Multi-AZ</b> keeps a standby in another AZ for high availability. <b>Read replicas</b> are extra copies that scale reads.",
+"<b>Aurora</b> is AWS's MySQL- and PostgreSQL-compatible engine; its storage is copied six ways across three AZs. Aurora Serverless v2 scales capacity automatically.",
+"<b>DynamoDB</b> is a serverless key-value and document database with single-digit-millisecond reads at any scale. Design the table around how you will read it (partition key plus optional sort key).",
+"<b>ElastiCache</b> (Valkey, Redis OSS, Memcached) keeps hot data in memory; DAX does the same for DynamoDB."],
+ht:"Pick a database",
+how:["Do you need joins, multi-table transactions and flexible SQL? Use RDS or Aurora.","Do you know your access patterns and need huge scale with no servers? Use DynamoDB.","Is the same data read thousands of times a second? Add ElastiCache in front.","Is the data about relationships, like friends of friends? Look at Neptune, the graph database."],
+pat:[["Classic business app with reports and SQL","RDS PostgreSQL or Aurora"],["Shopping carts, sessions, IoT, very high scale","DynamoDB"],["Slow repeated reads","ElastiCache in front"]],
+lab:[["Create a DynamoDB table, write a note and read it back:","aws dynamodb create-table --table-name Notes \\\n  --attribute-definitions AttributeName=userId,AttributeType=S AttributeName=noteId,AttributeType=S \\\n  --key-schema AttributeName=userId,KeyType=HASH AttributeName=noteId,KeyType=RANGE \\\n  --billing-mode PAY_PER_REQUEST\n\naws dynamodb put-item --table-name Notes \\\n  --item '{\"userId\":{\"S\":\"u1\"},\"noteId\":{\"S\":\"n1\"},\"text\":{\"S\":\"Learn AWS\"}}'\n\naws dynamodb query --table-name Notes \\\n  --key-condition-expression \"userId = :u\" \\\n  --expression-attribute-values '{\":u\":{\"S\":\"u1\"}}'"],
+["Keep the table if you plan to do the serverless API lesson next. Otherwise delete it:","aws dynamodb delete-table --table-name Notes"],
+["Optional: in RDS, use Create database → Easy create → PostgreSQL → the smallest template. Look at the Multi-AZ and backup settings, then delete it with no final snapshot."]],
+cost:"DynamoDB on-demand charges per request, so this lab is close to free. RDS bills every hour it exists, even when idle, so delete it straight after trying it.",
+quiz:[["What is the main goal of RDS Multi-AZ?",["Scale reads","High availability with automatic failover","Cheaper storage","Global tables"],1,"The standby takes over if the primary fails. Use read replicas for read scaling."],
+["Which database fits a serverless key-value workload with millions of requests per second?",["RDS MySQL","DynamoDB","Redshift","EFS"],1,"DynamoDB scales horizontally with no servers to manage."]],
+doc:["Amazon DynamoDB Developer Guide","https://docs.aws.amazon.com/dynamodb/"]},
+
+{id:"vpc",lv:2,t:"VPC: your private network",min:75,
+goal:"Design a network with public and private subnets across two Availability Zones.",
+sc:"A gated housing society. The boundary wall is the VPC, each lane is a subnet, the main gate onto the road is the internet gateway, and route tables are the signboards that tell cars where to go. Shops face the road (public subnets); homes stay inside (private subnets).",
+key:[
+"A <b>VPC</b> is a private network in one Region with an IP range written as CIDR, e.g. <code>10.0.0.0/16</code>, which holds 65,536 addresses.",
+"Each <b>subnet</b> sits in one AZ. AWS reserves 5 addresses in every subnet.",
+"A <b>public subnet</b>'s route table sends <code>0.0.0.0/0</code> to an <b>internet gateway</b>. A <b>private subnet</b> has no direct route to the internet.",
+"A <b>NAT gateway</b> lets private servers reach out (for updates) without being reachable from outside.",
+"<b>VPC endpoints</b> let private resources reach S3, DynamoDB and other AWS services without the internet."],
+ht:"Build a two-tier network",
+how:["VPC: 10.0.0.0/16.","Two public subnets, 10.0.0.0/24 in AZ a and 10.0.1.0/24 in AZ b, for load balancers.","Two private subnets, 10.0.10.0/24 and 10.0.11.0/24, for app servers and databases.","Internet gateway, plus a public route table with 0.0.0.0/0 → internet gateway.","Private route table with an S3 gateway endpoint. Add a NAT gateway only if servers must call the internet."],
+pat:[["A server must be reachable from the internet","Public subnet (better: only the load balancer is public)"],["Database","Private subnet, always"],["Private servers need updates from the internet","NAT gateway, or VPC endpoints for AWS services"]],
+lab:[["Check your CIDR plan with this subnet calculator:","@calc"],
+["VPC console → Create VPC → VPC and more. CIDR 10.0.0.0/16, 2 AZs, 2 public and 2 private subnets, NAT gateways: None, VPC endpoints: S3 Gateway. The preview map draws the design for you."],
+["List what you built (use your VPC ID):","aws ec2 describe-subnets --filters Name=vpc-id,Values=vpc-0123456789abcdef0 \\\n  --query \"Subnets[].{CIDR:CidrBlock,AZ:AvailabilityZone,Public:MapPublicIpOnLaunch}\" --output table"]],
+cost:"VPCs, subnets and route tables are free. NAT gateways bill per hour plus per GB and are the most common surprise bill for learners. Delete them after labs.",
+quiz:[["What makes a subnet public?",["Its name","A route to an internet gateway","A NAT gateway inside it","Being in AZ a"],1,"Public or private is decided by the route table, not by a setting on the subnet."],
+["How many IP addresses does AWS reserve in each subnet?",["0","2","5","10"],2,"The network address, VPC router, DNS, one for future use and the broadcast address."]],
+doc:["Amazon VPC User Guide","https://docs.aws.amazon.com/vpc/"]},
+
+{id:"vpc-security",lv:2,t:"Security groups and network ACLs",min:45,
+goal:"Lock down traffic between the tiers of an app.",
+sc:"A security group is the guard at each flat's door who remembers who went in and lets them back out. A network ACL is the society gate with a printed list, checking everyone in both directions, every single time.",
+key:[
+"<b>Security group</b>: attached to instances and network interfaces, allow rules only, <b>stateful</b> (return traffic is allowed automatically).",
+"<b>Network ACL</b>: attached to subnets, allow and deny rules, <b>stateless</b> (you must allow return traffic on ephemeral ports 1024–65535), rules checked in number order.",
+"A security group can use another security group as its source. That is the cleanest way to chain tiers together.",
+"The default security group allows traffic from other members of the same group, and all outbound traffic."],
+ht:"Chain web → app → database",
+how:["alb-sg: allow 443 from 0.0.0.0/0.","app-sg: allow 8080 only from alb-sg.","db-sg: allow 5432 only from app-sg.","Leave network ACLs at their defaults unless you must block a specific IP range."],
+pat:[["App servers must reach the database","Security group rule that references the app's group"],["Block a known bad IP range for a whole subnet","Network ACL deny rule"],["Filter web attacks such as SQL injection","AWS WAF (Level 5)"]],
+lab:[["Let only the app tier reach PostgreSQL on the database tier (use your own group IDs):","APP_SG=sg-0aaa1111bbbb2222c\nDB_SG=sg-0ddd3333eeee4444f\naws ec2 authorize-security-group-ingress --group-id $DB_SG \\\n  --protocol tcp --port 5432 --source-group $APP_SG\naws ec2 describe-security-groups --group-ids $DB_SG \\\n  --query \"SecurityGroups[].IpPermissions\""]],
+cost:"Security groups and network ACLs are free.",
+quiz:[["Security groups are…",["Stateless and subnet-level","Stateful, instance-level and allow-only","Stateful with deny rules","Global"],1,"They remember connections and only have allow rules."],
+["You must block one IP range from a whole subnet. What do you use?",["A security group deny rule","A network ACL deny rule","An IAM policy","A route table"],1,"Security groups cannot deny; network ACLs can."]],
+doc:["Security groups","https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"]},
+
+{id:"dns-cdn",lv:2,t:"Route 53 and CloudFront",min:60,
+goal:"Put a fast HTTPS website on your own domain.",
+sc:"Route 53 is the phone book that turns a name into an address. CloudFront is a chain of local warehouses that keep copies close to customers, so deliveries arrive fast.",
+key:[
+"<b>Route 53</b> hosts DNS zones. Record types: A (IPv4), AAAA (IPv6), CNAME, MX, TXT, and <b>Alias</b> records that point at AWS resources, even at the bare domain.",
+"Routing policies: simple, weighted, latency, failover, geolocation, geoproximity and multivalue.",
+"Health checks with failover routing move traffic away from an unhealthy endpoint.",
+"<b>CloudFront</b> caches content at edge locations. Its origin can be S3, a load balancer or any HTTP server.",
+"<b>Origin Access Control (OAC)</b> lets CloudFront read a private S3 bucket, so the bucket never goes public.",
+"Free certificates come from <b>ACM</b>. A certificate for CloudFront must be requested in <code>us-east-1</code>."],
+ht:"A static website on your domain",
+how:["Upload the site's files to a private S3 bucket.","Create a CloudFront distribution with the bucket as origin and OAC, and apply the bucket policy it suggests.","Request an ACM certificate in us-east-1 for www.yourdomain.com and validate it through DNS.","Add the domain name and certificate to the distribution.","In Route 53, create an Alias A record pointing at the distribution."],
+pat:[["Static site or single-page app","S3 plus CloudFront with OAC"],["Send 10% of users to a new version","Weighted routing"],["Serve each user from the nearest Region","Latency routing"]],
+lab:[["Follow the five steps with a simple index.html. No domain yet? Use the distribution's own cloudfront.net address."],
+["After changing a file, upload it and clear the cache:","aws s3 cp index.html s3://$BUCKET/index.html\naws cloudfront create-invalidation --distribution-id E123EXAMPLE --paths \"/*\""]],
+cost:"A Route 53 hosted zone has a small monthly fee and domains are billed yearly. CloudFront usage for a learning site is tiny.",
+quiz:[["How should CloudFront read a private S3 bucket?",["Make the bucket public","Origin Access Control","Access keys in the URL","Through a NAT gateway"],1,"OAC signs CloudFront's requests, and the bucket policy only trusts that distribution."],
+["In which Region must the ACM certificate for CloudFront be created?",["Any Region","us-east-1","The bucket's Region","eu-west-1"],1,"CloudFront only reads certificates from us-east-1."]],
+doc:["Amazon CloudFront Developer Guide","https://docs.aws.amazon.com/cloudfront/"]},
+
+/* ---------------- LEVEL 3 ---------------- */
+{id:"elb-asg",lv:3,t:"Load balancers and Auto Scaling",min:75,
+goal:"Run a self-healing fleet that grows and shrinks with traffic.",
+sc:"A restaurant with one waiter falls apart on a busy night. Add a host at the door who seats guests across many waiters (the load balancer), and a manager who calls in extra waiters when the queue grows (Auto Scaling).",
+key:[
+"<b>Application Load Balancer (ALB)</b>: HTTP and HTTPS at layer 7, routes by path or host (<code>/api</code> to API servers), supports WebSockets and sign-in integration.",
+"<b>Network Load Balancer (NLB)</b>: TCP, UDP and TLS at layer 4, very low latency, static IPs. <b>Gateway Load Balancer</b>: for third-party firewalls.",
+"<b>Target groups</b> hold the servers; health checks take unhealthy ones out of rotation.",
+"An <b>Auto Scaling group</b> combines a launch template, min/desired/max counts and subnets in several AZs, and replaces failed instances on its own.",
+"Scaling policies: target tracking (keep CPU near 50%), step, scheduled and predictive."],
+ht:"A highly available web tier",
+how:["Create a launch template: AMI, instance type, security group and the user data from the EC2 lesson.","Create a target group: HTTP 80, health check path /.","Create an internet-facing ALB in two public subnets that forwards to the target group.","Create an Auto Scaling group across two subnets with min 2, max 4, attached to the target group. (Private subnets need NAT or endpoints to install software; public subnets are fine for the lab.)","Add target tracking on average CPU at 50%.","Terminate one instance by hand and watch the group replace it."],
+pat:[["Web app over HTTP","ALB"],["Extreme throughput or a static IP","NLB"],["A predictable daily peak","Scheduled and predictive scaling"]],
+lab:[["Watch the group heal itself:","aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg \\\n  --query \"AutoScalingGroups[0].Instances[].{ID:InstanceId,AZ:AvailabilityZone,Health:HealthStatus}\" --output table"],
+["Load-test it from your laptop with the open-source tool hey, and watch new instances start:","hey -z 3m -c 50 http://YOUR-ALB-DNS-NAME/"]],
+cost:"The ALB bills per hour plus usage, even with no traffic. Set the group to 0, delete it, then delete the ALB after the lab.",
+quiz:[["You want /api/* and /images/* to go to different server groups. Which load balancer?",["NLB","ALB","Gateway Load Balancer","Classic Load Balancer"],1,"Path-based routing is a layer-7 feature of the ALB."],
+["An instance in an Auto Scaling group fails its health check. What happens?",["Nothing","The group terminates and replaces it","The ALB reboots it","AWS refunds the hour"],1,"Self-healing is one of the main reasons to use an Auto Scaling group."]],
+doc:["Elastic Load Balancing","https://docs.aws.amazon.com/elasticloadbalancing/"]},
+
+{id:"well-architected",lv:3,t:"The Well-Architected Framework",min:45,
+goal:"Review any design against AWS's six pillars.",
+sc:"Before buying a used car, a mechanic works through a checklist: brakes, engine, tyres, fuel economy. The Well-Architected Framework is that checklist for cloud systems.",
+key:[
+"<b>Operational excellence</b>: automate, make small reversible changes, learn from failures.",
+"<b>Security</b>: least privilege, traceability, encrypt everything, protect every layer.",
+"<b>Reliability</b>: recover automatically, test recovery, scale horizontally, stop guessing capacity.",
+"<b>Performance efficiency</b>: use managed and serverless services, go global, experiment often.",
+"<b>Cost optimisation</b>: pay only for what you use, measure, use the right pricing model.",
+"<b>Sustainability</b>: keep utilisation high, use efficient hardware such as Graviton, keep less data."],
+ht:"Review a design",
+how:["Draw it as boxes and arrows.","For each box, ask what happens if it fails, is attacked, gets ten times the traffic, or sits idle.","Mark each risk as high or medium.","Fix the high risks first and record your decisions.","Repeat the review after big changes."],
+pat:[["One EC2 server running the app and the database","Reliability risk: split the tiers, use Multi-AZ"],["Admins share one login","Security risk: Identity Center plus MFA"],["Servers sit at 5% CPU all month","Cost risk: rightsize or go serverless"]],
+lab:[["Open the AWS Well-Architected Tool, define a workload called my-first-web-app, and answer the Reliability pillar questions for the Auto Scaling lab. Save the improvement plan it produces."]],
+cost:"The Well-Architected Tool is free.",
+quiz:[["Which is NOT one of the six pillars?",["Reliability","Sustainability","Scalability","Cost optimisation"],2,"Scalability is part of the reliability and performance pillars, not a pillar itself."],
+["‘Test recovery procedures’ belongs to which pillar?",["Reliability","Security","Performance efficiency","Cost optimisation"],0,"Reliability includes proving that recovery actually works."]],
+doc:["AWS Well-Architected","https://aws.amazon.com/architecture/well-architected/"]},
+
+{id:"decoupling",lv:3,t:"Queues and events: SQS, SNS and EventBridge",min:70,
+goal:"Know exactly when to put a queue or an event bus between components.",
+sc:"At a busy dosa stall, if the cashier waits for each dosa to be cooked before taking the next order, the line stops moving. Instead the cashier pins tickets on a rail (a queue) and the cooks take them at their own pace. If an order also needs a drink and a receipt, someone announces it on a loudspeaker for everyone who cares (publish/subscribe).",
+key:[
+"<b>SQS</b> is a message queue. Consumers pull messages, and messages wait until they are processed (kept for up to 14 days).",
+"<b>Standard</b> queues: nearly unlimited throughput, at-least-once delivery, best-effort order. <b>FIFO</b> queues: exactly-once processing and strict order within a message group.",
+"The <b>visibility timeout</b> hides a message while a worker handles it. A <b>dead-letter queue (DLQ)</b> catches messages that keep failing.",
+"<b>SNS</b> is publish/subscribe: one message is pushed to many subscribers (SQS, Lambda, email, HTTP).",
+"<b>EventBridge</b> is an event bus with content-based rules, events from AWS services and SaaS partners, and schedules through EventBridge Scheduler."],
+ht:"The fixed patterns, step by step",
+how:["Is the producer faster than the consumer, or is the consumer sometimes down? Put SQS between them.","Does one event need several independent reactions? Use an SNS topic with one SQS queue per reaction (fan-out).","Do you react to AWS or SaaS events with filters, like ‘only orders over ₹10,000’? Use an EventBridge rule.","Is it a long multi-step process with waits and branches? Use Step Functions (Level 4).","Always add a DLQ and an alarm on how many messages it holds."],
+pat:[["Bursts of uploads that need slow processing","SQS plus workers (Lambda or EC2)"],["Order placed → email, invoice, analytics","SNS fan-out to SQS queues"],["Run a job every night at 2 AM","EventBridge Scheduler"],["Messages must be processed in strict order","SQS FIFO"]],
+lab:[["Create a queue, send a message, receive it, then delete it:","QURL=$(aws sqs create-queue --queue-name orders --query QueueUrl --output text)\naws sqs send-message --queue-url $QURL --message-body '{\"orderId\":42,\"amount\":1299}'\naws sqs receive-message --queue-url $QURL --wait-time-seconds 10"],
+["Copy the ReceiptHandle from the output, then delete the message and the queue:","aws sqs delete-message --queue-url $QURL --receipt-handle \"PASTE-RECEIPT-HANDLE\"\naws sqs delete-queue --queue-url $QURL"],
+["Run receive-message twice without deleting. The message disappears, then comes back after the visibility timeout (30 seconds by default). That is how SQS retries work.",null,"If a worker crashes before deleting a message, the message becomes visible again after the timeout and another worker picks it up. After too many tries, a redrive policy moves it to the DLQ."]],
+cost:"SQS, SNS and EventBridge charge per million requests, so labs cost close to nothing.",
+quiz:[["An image service gets bursts of 10,000 uploads, and resizing takes 3 seconds each. What is the best design?",["Resize inside the API request","Put uploads on an SQS queue and process them with workers","Use a bigger EC2 instance","Use Route 53"],1,"The queue absorbs the burst and workers drain it at their own speed."],
+["One ‘order placed’ event must trigger email, invoicing and analytics independently. Which pattern?",["A single SQS queue","SNS fan-out to several SQS queues","A cron job","A network ACL"],1,"Each consumer gets its own copy and can fail or retry without affecting the others."]],
+doc:["Amazon SQS Developer Guide","https://docs.aws.amazon.com/sqs/"]},
+
+{id:"monitoring",lv:3,t:"Monitoring and auditing",min:50,
+goal:"See what your app is doing, and who changed what.",
+sc:"A car dashboard shows speed and fuel (CloudWatch metrics). A warning light comes on when the engine overheats (alarms). A black box records everything the driver did (CloudTrail). And the service book records every change made to the car (AWS Config).",
+key:[
+"<b>CloudWatch metrics</b> are numbers over time: CPU, requests, errors. Your code can publish custom metrics.",
+"<b>CloudWatch Logs</b> stores app and service logs; Logs Insights lets you query them.",
+"<b>Alarms</b> trigger actions: SNS notifications, Auto Scaling, or stopping or recovering an instance.",
+"<b>CloudTrail</b> records API calls: who did what, when, and from where. A trail keeps them long-term in S3.",
+"<b>AWS Config</b> records how resources were configured over time and checks rules, such as ‘every bucket blocks public access’.",
+"<b>X-Ray</b> and CloudWatch Application Signals trace one request across many services."],
+ht:"Basic observability for any app",
+how:["Create an SNS topic and subscribe your email.","Create a CloudWatch alarm on a key metric such as CPU or 5xx errors.","Send app logs to CloudWatch Logs and set a retention period, such as 30 days, so they stop growing forever.","Check that CloudTrail event history shows your own actions.","Build one dashboard with the four numbers you care about most."],
+pat:[["‘Who deleted my bucket?’","CloudTrail"],["‘Is the app healthy right now?’","CloudWatch metrics and alarms"],["‘Are all our resources compliant?’","AWS Config rules"]],
+lab:[["Create an email alert, then an alarm when an instance's CPU stays above 70%. Confirm the subscription email before testing.","TOPIC=$(aws sns create-topic --name alerts --query TopicArn --output text)\naws sns subscribe --topic-arn $TOPIC --protocol email --notification-endpoint you@example.com\n\naws cloudwatch put-metric-alarm --alarm-name high-cpu \\\n  --namespace AWS/EC2 --metric-name CPUUtilization \\\n  --dimensions Name=InstanceId,Value=i-0123456789abcdef0 \\\n  --statistic Average --period 300 --evaluation-periods 1 \\\n  --threshold 70 --comparison-operator GreaterThanThreshold \\\n  --alarm-actions $TOPIC"],
+["CloudTrail → Event history: filter by Event name = RunInstances and find the instance you launched in Level 2."]],
+cost:"Basic EC2 metrics are free. Custom metrics, extra alarms and stored logs are charged, so always set log retention.",
+quiz:[["Which service tells you which user terminated an instance yesterday?",["CloudWatch metrics","CloudTrail","X-Ray","Trusted Advisor"],1,"CloudTrail records every API call with the identity that made it."],
+["Your logs keep growing and costing more each month. What is the fix?",["Turn off CloudTrail","Set a retention period on the log group","Use a bigger instance","Move them to Glacier by hand"],1,"Log groups keep data forever unless you set retention."]],
+doc:["Amazon CloudWatch","https://docs.aws.amazon.com/cloudwatch/"]},
+
+{id:"dr-backup",lv:3,t:"Backup and disaster recovery",min:50,
+goal:"Match a recovery strategy to the business's RPO and RTO.",
+sc:"If you lose your phone, two questions matter: how many photos can you afford to lose (RPO, how old is the last backup?) and how long can you live without a phone (RTO, how fast must you be back?). Your answers decide whether you back up once a day or keep a spare phone ready.",
+key:[
+"<b>RPO</b> (recovery point objective) is the most data you can afford to lose, measured in time. <b>RTO</b> (recovery time objective) is the longest you can afford to be down.",
+"Four strategies, from cheapest and slowest to most expensive and fastest: <b>backup and restore</b> (hours), <b>pilot light</b> (data live, servers off), <b>warm standby</b> (a scaled-down copy running) and <b>multi-site active/active</b> (near zero).",
+"<b>AWS Backup</b> runs backup plans for EBS, RDS, DynamoDB, EFS, S3 and more, with copies to other Regions and accounts.",
+"RDS automated backups allow point-in-time restore. Multi-AZ is for availability; it is not a backup.",
+"S3 Cross-Region Replication copies objects to another Region automatically."],
+ht:"Choose a DR strategy",
+how:["Ask the business for RPO and RTO for each system, not one number for everything.","Hours are fine? Backup and restore, with AWS Backup copying to another Region.","Tens of minutes? Pilot light: replicate the data and keep the infrastructure as code, ready to launch.","Minutes? Warm standby running small, scaled up on failover.","Seconds? Active/active across Regions, using DynamoDB global tables or Aurora Global Database.","Test recovery regularly. An untested backup is a hope, not a plan."],
+pat:[["Internal tool that can be down for a day","Backup and restore"],["Payments system where minutes matter","Warm standby or active/active"],["Protection against accidental deletes in S3","Versioning and Object Lock, or AWS Backup"]],
+lab:[["AWS Backup → Create backup plan → start from the Daily-35day-Retention template, and assign resources by the tag project=aws-learning."],
+["Check the plan and take a manual snapshot as a recovery test:","aws backup list-backup-plans --query \"BackupPlansList[].BackupPlanName\"\naws ec2 create-snapshot --volume-id vol-0123456789abcdef0 --description \"DR test\""]],
+cost:"Backups bill per GB-month, and copies to other Regions add transfer costs. Keep retention short for labs.",
+quiz:[["An RPO of 1 hour means…",["You must recover within 1 hour","You can lose at most 1 hour of data","You back up once a day","You test DR every hour"],1,"RPO is about data loss; RTO is about downtime."],
+["Which DR strategy is cheapest, with the longest recovery time?",["Active/active","Warm standby","Pilot light","Backup and restore"],3,"Nothing runs until you restore, so it costs least and takes longest."]],
+doc:["Disaster recovery of workloads on AWS","https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"]},
+
+/* ---------------- LEVEL 4 ---------------- */
+{id:"lambda",lv:4,t:"Lambda: code without servers",min:60,
+goal:"Write, trigger and monitor a Lambda function.",
+sc:"Think of a corridor light with a motion sensor: it switches on only when someone walks past, and you pay only for the seconds it is on. Lambda runs your code only when an event happens.",
+key:[
+"You upload a function and AWS runs it when an event arrives: an API call, a file landing in S3, a message in SQS, or a schedule.",
+"You pay per request and per GB-second of run time. It scales automatically, all the way down to zero.",
+"Limits to remember: 15 minutes per invocation at most, memory from 128 MB to 10,240 MB (CPU grows with memory), and up to 10 GB of <code>/tmp</code> space.",
+"Runtimes include Python, Node.js, Java, .NET (C#) and Ruby, plus custom runtimes and container images.",
+"Every function has an <b>execution role</b>. Give it least privilege.",
+"A <b>cold start</b> is the extra delay when a new environment starts. SnapStart and provisioned concurrency reduce it."],
+ht:"Create your first function",
+how:["Lambda → Create function → Author from scratch. Name: hello. Runtime: the latest Python.","Paste the code from the lab and choose Deploy.","Test with the event {\"name\": \"Learner\"}.","Monitor → View CloudWatch logs to see the output.","Add a trigger: an EventBridge schedule every 5 minutes. Check the logs, then remove the trigger."],
+pat:[["Short event-driven tasks under 15 minutes","Lambda"],["Long-running or always-on processes","ECS on Fargate, or EC2"],["Very high, steady traffic around the clock","Compare costs; containers can be cheaper"]],
+lab:[["Function code (Python). If you prefer C#, choose a .NET runtime; the handler idea is the same.","import json\n\ndef lambda_handler(event, context):\n    name = event.get(\"name\", \"cloud learner\")\n    print(\"Got event:\", json.dumps(event))\n    return {\"statusCode\": 200, \"body\": json.dumps({\"message\": f\"Hello, {name}!\"})}"],
+["Invoke it from the CLI:","aws lambda invoke --function-name hello \\\n  --cli-binary-format raw-in-base64-out \\\n  --payload '{\"name\":\"Learner\"}' out.json && cat out.json"]],
+cost:"Lambda includes an always-free monthly allowance of 1 million requests and 400,000 GB-seconds, so labs are free in practice.",
+quiz:[["What is the longest a single Lambda invocation can run?",["1 minute","5 minutes","15 minutes","1 hour"],2,"Work that takes longer belongs in Step Functions, Fargate or EC2."],
+["How does a Lambda function get permission to write to DynamoDB?",["Access keys in the code","Its execution role","A security group","The root user"],1,"The execution role's policy decides what the function can call."]],
+doc:["AWS Lambda Developer Guide","https://docs.aws.amazon.com/lambda/"]},
+
+{id:"serverless-api",lv:4,t:"Build a serverless API",min:90,
+goal:"Ship an HTTP API backed by Lambda and DynamoDB.",
+sc:"A ticket counter (API Gateway) takes requests. A clerk who appears only when needed (Lambda) handles each one. A filing cabinet with instant lookup (DynamoDB) stores the results. There is no building for you to maintain.",
+key:[
+"API Gateway <b>HTTP APIs</b> are cheaper and simpler. <b>REST APIs</b> add usage plans, API keys and request validation.",
+"<b>Lambda function URLs</b> give a function its own HTTPS endpoint, with no API Gateway, for simple cases.",
+"Authorisation options: IAM, Amazon Cognito user pools (JWT) or Lambda authorisers.",
+"Keep functions small: one per route or one per resource.",
+"Put configuration in environment variables and secrets in Secrets Manager."],
+ht:"A notes API, step by step",
+how:["Create the DynamoDB table Notes from the databases lesson (userId partition key, noteId sort key).","Create a Lambda function notes-api (Python) with the environment variable TABLE=Notes. Give its role dynamodb:PutItem and dynamodb:Query on that table only.","API Gateway → Create HTTP API → integration notes-api → routes GET /notes and POST /notes.","Deploy and test with curl.","Add a CloudWatch alarm on 5xx errors."],
+pat:[["Public API with user sign-in","HTTP API with a Cognito JWT authoriser"],["Partner API with quotas and keys","REST API with usage plans"],["A single internal webhook","Lambda function URL"]],
+lab:[["Function code:","import json, os, uuid\nimport boto3\nfrom boto3.dynamodb.conditions import Key\n\ntable = boto3.resource(\"dynamodb\").Table(os.environ[\"TABLE\"])\n\ndef lambda_handler(event, context):\n    method = event[\"requestContext\"][\"http\"][\"method\"]\n    if method == \"POST\":\n        body = json.loads(event.get(\"body\") or \"{}\")\n        item = {\"userId\": \"u1\", \"noteId\": str(uuid.uuid4()), \"text\": body.get(\"text\", \"\")}\n        table.put_item(Item=item)\n        return {\"statusCode\": 201, \"body\": json.dumps(item)}\n    res = table.query(KeyConditionExpression=Key(\"userId\").eq(\"u1\"))\n    return {\"statusCode\": 200, \"body\": json.dumps(res[\"Items\"])}"],
+["Test it (use your API's invoke URL):","API=https://abc123.execute-api.ap-south-1.amazonaws.com\ncurl -X POST \"$API/notes\" -H \"Content-Type: application/json\" -d '{\"text\":\"Learn AWS\"}'\ncurl \"$API/notes\""],
+["Stretch goal: add DELETE /notes/{noteId}. What extra permission does the role need?",null,"dynamodb:DeleteItem on the Notes table, and a route DELETE /notes/{noteId} whose path parameter the function reads from event[\"pathParameters\"][\"noteId\"]."]],
+cost:"You pay per request, and an idle API costs nothing. Delete the API, the function and the table when you finish.",
+quiz:[["What is the simplest, cheapest API Gateway type for a Lambda-backed JSON API?",["REST API","HTTP API","WebSocket API","Private REST API"],1,"HTTP APIs cover most needs at a lower price."],
+["Where should the DynamoDB table name go?",["Hard-coded in the function","An environment variable","The URL","The IAM policy"],1,"Configuration in environment variables lets the same code run in dev and prod."]],
+doc:["Amazon API Gateway Developer Guide","https://docs.aws.amazon.com/apigateway/"]},
+
+{id:"step-functions",lv:4,t:"Step Functions: workflows",min:50,
+goal:"Orchestrate multi-step processes with branches and retries.",
+sc:"If you have built a Power Automate or Logic Apps flow, with a trigger, conditions, approvals and retries, you already think like Step Functions. It is a visual state machine that calls AWS services one step at a time.",
+key:[
+"A state machine is written in JSON (Amazon States Language) or built visually in Workflow Studio.",
+"State types: Task (do work), Choice (branch), Parallel, Map (loop over items), Wait, Pass, Succeed and Fail.",
+"Every step can have <b>Retry</b> and <b>Catch</b>, so your functions don't need their own retry code.",
+"<b>Standard</b> workflows run for up to a year with full history. <b>Express</b> workflows are for high-volume runs of up to 5 minutes and cost less.",
+"Direct SDK integrations call hundreds of AWS services (DynamoDB, SQS, Bedrock and more) without a Lambda in between."],
+ht:"An order approval workflow",
+how:["Choice: is the amount over 1,000? Then go to the manual approval path; otherwise approve automatically.","Task: save the order to DynamoDB through a direct integration.","Task: send a notification through SNS.","Add Retry (3 attempts with backoff) to each Task, and Catch → a Fail state."],
+pat:[["Several steps with branches, waits and retries","Step Functions"],["Just passing a message along","SQS, SNS or EventBridge"],["Process 10,000 files in parallel","Distributed Map state"]],
+lab:[["Step Functions → Create state machine → Blank, then paste this definition in the code view:","{\n  \"Comment\": \"Order approval\",\n  \"StartAt\": \"CheckAmount\",\n  \"States\": {\n    \"CheckAmount\": {\n      \"Type\": \"Choice\",\n      \"Choices\": [{ \"Variable\": \"$.amount\", \"NumericGreaterThan\": 1000, \"Next\": \"NeedsApproval\" }],\n      \"Default\": \"AutoApprove\"\n    },\n    \"NeedsApproval\": { \"Type\": \"Wait\", \"Seconds\": 5, \"Next\": \"Approved\" },\n    \"AutoApprove\": { \"Type\": \"Pass\", \"Result\": \"auto\", \"Next\": \"Approved\" },\n    \"Approved\": { \"Type\": \"Succeed\" }\n  }\n}"],
+["Run it twice, once with amount 2500 and once with 300, and compare the paths in the graph view. From the CLI:","aws stepfunctions start-execution \\\n  --state-machine-arn arn:aws:states:ap-south-1:123456789012:stateMachine:order-approval \\\n  --input '{\"amount\": 2500}'"]],
+cost:"Standard workflows charge per state transition and include a monthly free allowance, so labs are effectively free.",
+quiz:[["Which state loops over a list of items?",["Choice","Map","Wait","Pass"],1,"Map runs the same steps for each item, in parallel if you allow it."],
+["Where do you add retries for a failing Task?",["Only inside the Lambda code","The Retry field on the Task state","In CloudWatch","In the IAM role"],1,"Retries in the workflow keep your function code simple."]],
+doc:["AWS Step Functions Developer Guide","https://docs.aws.amazon.com/step-functions/"]},
+
+{id:"containers",lv:4,t:"Containers: ECR, ECS, Fargate and EKS",min:80,
+goal:"Ship a containerised app to Fargate.",
+sc:"Shipping containers made world trade easy: any goods, same box, any ship. A Docker image packs your app with everything it needs. AWS provides the dock (ECR) and the ships (ECS and EKS).",
+key:[
+"<b>ECR</b> is a private registry for your container images, with image scanning.",
+"<b>ECS</b> is AWS's container orchestrator. A <b>task definition</b> says what to run (image, CPU, memory, ports). A <b>service</b> keeps N tasks running, usually behind a load balancer.",
+"<b>Fargate</b> is serverless capacity for ECS and EKS: no EC2 instances to manage. The EC2 launch type means you run the instances, which can be cheaper at large, steady scale.",
+"<b>EKS</b> is managed Kubernetes. Choose it when you need Kubernetes tools or portability."],
+ht:"Deploy to Fargate",
+how:["Write a Dockerfile and build the image locally.","Create an ECR repository and push the image.","Create an ECS cluster that uses Fargate.","Create a task definition: the image URI, 0.25 vCPU, 0.5 GB memory, port 80.","Create a service with 2 tasks behind an ALB across two AZs."],
+pat:[["Containers without managing servers","ECS on Fargate"],["The team already uses Kubernetes","EKS"],["Short event-driven code","Lambda"]],
+lab:[["A tiny Dockerfile (put an index.html beside it):","FROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/index.html"],
+["Build the image and push it to ECR:","ACCOUNT=$(aws sts get-caller-identity --query Account --output text)\nREGION=ap-south-1\nREPO=$ACCOUNT.dkr.ecr.$REGION.amazonaws.com/hello-web\n\naws ecr create-repository --repository-name hello-web\naws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin $ACCOUNT.dkr.ecr.$REGION.amazonaws.com\ndocker build -t hello-web .\ndocker tag hello-web:latest $REPO:latest\ndocker push $REPO:latest"],
+["In the ECS console, create the cluster, task definition and service from the steps above, then open the ALB's address."]],
+cost:"Fargate bills per vCPU and GB for every second tasks run, plus the ALB. Set the service to 0 tasks and delete it after the lab. EKS also charges an hourly fee per cluster.",
+quiz:[["How do you run containers without managing EC2 instances?",["ECS on EC2","Fargate","Elastic Beanstalk on EC2","Lightsail"],1,"Fargate provides the compute, so you only define tasks."],
+["What does an ECS task definition describe?",["Billing","The containers' image, CPU, memory, ports and settings","The VPC layout","IAM users"],1,"It is the blueprint for each running task."]],
+doc:["Amazon ECS Developer Guide","https://docs.aws.amazon.com/ecs/"]},
+
+/* ---------------- LEVEL 5 ---------------- */
+{id:"iac",lv:5,t:"Infrastructure as Code",min:70,
+goal:"Create and destroy infrastructure from versioned templates.",
+sc:"A good recipe card means the dish tastes the same every time, in any kitchen, made by anyone. Infrastructure as Code is the recipe card for your cloud setup.",
+key:[
+"<b>CloudFormation</b>: YAML or JSON templates deploy as <b>stacks</b>. Change sets preview changes; drift detection finds edits someone made by hand.",
+"<b>AWS CDK</b>: write infrastructure in TypeScript, Python, C#, Java or Go; it generates CloudFormation for you.",
+"<b>Terraform</b> is a popular alternative that also covers other clouds.",
+"Treat templates like application code: Git, code review and pipelines.",
+"Never fix production by clicking. Change the template and deploy again."],
+ht:"Your first stack",
+how:["Save the template from the lab as bucket.yaml.","Deploy it with aws cloudformation deploy.","Read the stack's outputs.","Change something, such as adding a tag, and deploy again to see an update.","Delete the stack, and everything it created goes with it."],
+pat:[["AWS-only team that is happy with YAML","CloudFormation"],["Developers who prefer real code (C#, TypeScript)","CDK"],["Infrastructure across several clouds","Terraform"]],
+lab:[["bucket.yaml:","AWSTemplateFormatVersion: '2010-09-09'\nDescription: Versioned bucket for the IaC lab\nResources:\n  LabBucket:\n    Type: AWS::S3::Bucket\n    Properties:\n      VersioningConfiguration:\n        Status: Enabled\n      Tags:\n        - Key: project\n          Value: aws-learning\nOutputs:\n  BucketName:\n    Value: !Ref LabBucket"],
+["Deploy, inspect and remove it:","aws cloudformation deploy --template-file bucket.yaml --stack-name lab-bucket\naws cloudformation describe-stacks --stack-name lab-bucket --query \"Stacks[0].Outputs\"\naws cloudformation delete-stack --stack-name lab-bucket"],
+["Try the CDK with C#, since you can write infrastructure in the same language as your .NET apps:","npm install -g aws-cdk\nmkdir notes-cdk && cd notes-cdk\ncdk init app --language csharp\ncdk bootstrap\ncdk deploy"]],
+cost:"CloudFormation is free for AWS resources; you pay only for what the stack creates.",
+quiz:[["What does the CDK produce before it deploys?",["A Docker image","A CloudFormation template","A Terraform plan","A Lambda layer"],1,"cdk synth turns your code into CloudFormation."],
+["Someone changed a security group by hand. Which feature finds it?",["Change sets","Drift detection","StackSets","Outputs"],1,"Drift detection compares the real resource with the template."]],
+doc:["AWS CloudFormation User Guide","https://docs.aws.amazon.com/cloudformation/"]},
+
+{id:"cicd",lv:5,t:"CI/CD pipelines",min:60,
+goal:"Deploy automatically on every push, without long-lived keys.",
+sc:"On a car assembly line, every car passes the same checks in the same order. A pipeline makes every code change go through build, test and deploy the same way.",
+key:[
+"<b>CodePipeline</b> runs the stages, <b>CodeBuild</b> builds and tests from a buildspec.yml, and <b>CodeDeploy</b> does rolling, blue/green and canary releases to EC2, ECS and Lambda.",
+"GitHub Actions and Azure DevOps can deploy to AWS too.",
+"Use <b>OIDC federation</b>: the pipeline assumes an IAM role with short-lived tokens, so no access keys are stored as secrets.",
+"Release in small steps, dev → test → prod, with automatic rollback when alarms fire."],
+ht:"GitHub Actions → AWS with OIDC",
+how:["IAM → Identity providers → add an OpenID Connect provider: token.actions.githubusercontent.com, audience sts.amazonaws.com.","Create a role github-deploy that trusts that provider, limited to your repository and branch, with only the permissions the deploy needs.","Add the workflow from the lab as .github/workflows/deploy.yml.","Push to main and watch the run."],
+pat:[["Code hosted on GitHub","GitHub Actions with an OIDC role"],["Everything kept inside AWS","CodePipeline with CodeBuild"],["A risky release","Canary or blue/green with CodeDeploy, rolled back by alarms"]],
+lab:[["Workflow that deploys the IaC lab's template on every push to main:","name: deploy\non:\n  push:\n    branches: [main]\npermissions:\n  id-token: write\n  contents: read\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: arn:aws:iam::123456789012:role/github-deploy\n          aws-region: ap-south-1\n      - run: aws cloudformation deploy --template-file bucket.yaml --stack-name lab-bucket"],
+["Why does the workflow need id-token: write?",null,"It lets the job request an OIDC token from GitHub. AWS checks that token against the role's trust policy and returns temporary credentials, so no keys are stored anywhere."]],
+cost:"CodePipeline charges per active pipeline and CodeBuild per build minute; GitHub bills Actions minutes on its side. A learning pipeline costs very little.",
+quiz:[["What is the safest way for GitHub Actions to authenticate to AWS?",["IAM user keys in GitHub secrets","OIDC federation to an IAM role","Root keys","A public bucket"],1,"Short-lived tokens cannot leak the way stored keys can."],
+["You release to 10% of traffic first, then to everyone. What is this called?",["All-at-once","A canary deployment","A manual copy","A snapshot"],1,"A canary limits the blast radius of a bad release."]],
+doc:["AWS CodePipeline User Guide","https://docs.aws.amazon.com/codepipeline/"]},
+
+{id:"multi-account",lv:5,t:"Many accounts: Organizations and Control Tower",min:50,
+goal:"Design an account structure with guardrails.",
+sc:"A large company doesn't keep every department's money in one wallet. Each team gets its own account (a wallet), finance sets spending rules for all of them (SCPs), and HR issues one ID card that opens the right doors everywhere (Identity Center).",
+key:[
+"<b>AWS Organizations</b> groups accounts into organisational units (OUs) under one management account, with a single combined bill.",
+"<b>Service control policies (SCPs)</b> set the maximum permissions in member accounts. They never grant anything; they only limit.",
+"<b>Control Tower</b> sets up a landing zone: log archive and audit accounts, controls (guardrails) and Account Factory.",
+"<b>IAM Identity Center</b> gives people single sign-on to every account through permission sets.",
+"Separate accounts for prod, dev, security and sandbox keep one mistake from spreading.",
+"Free plan note: joining an Organization or setting up Control Tower moves an account to the Paid plan, and its remaining Free Tier credits expire immediately."],
+ht:"Design a starter structure",
+how:["Management account: billing and Organizations only, no workloads.","OU Security: log-archive and audit accounts.","OU Workloads: dev and prod accounts.","OU Sandbox: experiments, each account with its own budget.","Apply SCPs: deny leaving the Organization, restrict Regions, protect CloudTrail."],
+pat:[["Prod must be isolated from experiments","Separate accounts"],["A rule must apply to every account","An SCP on the root or an OU"],["People need access to many accounts","Identity Center permission sets"]],
+lab:[["Read this SCP. It denies everything outside Mumbai, except global services:","{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"DenyOutsideMumbai\",\n    \"Effect\": \"Deny\",\n    \"NotAction\": [\"iam:*\", \"organizations:*\", \"sts:*\", \"support:*\",\n                  \"cloudfront:*\", \"route53:*\", \"budgets:*\"],\n    \"Resource\": \"*\",\n    \"Condition\": { \"StringNotEquals\": { \"aws:RequestedRegion\": [\"ap-south-1\"] } }\n  }]\n}"],
+["On paper or a whiteboard, draw the OU tree from the steps above for a 20-person startup with one product."],
+["A developer in the dev account has AdministratorAccess. With the SCP above attached, can they launch an EC2 instance in Singapore?",null,"No. The SCP denies ec2 actions when the requested Region is not ap-south-1, and an SCP Deny overrides any Allow in the account."]],
+cost:"Organizations, SCPs and Identity Center are free. Control Tower turns on services that cost money (Config, CloudTrail). If you are on the Free plan, practise this lesson on paper.",
+quiz:[["An SCP allows s3:* but the user's IAM policy does not. Can the user use S3?",["Yes","No: SCPs only set the maximum, and IAM still has to grant it","Read-only","Only in the management account"],1,"Effective permissions are where the SCP and the IAM policy overlap."],
+["Where should production workloads run?",["The management account","A dedicated prod member account","Under the root user","The audit account"],1,"Keep the management account for billing and governance only."]],
+doc:["AWS Organizations User Guide","https://docs.aws.amazon.com/organizations/"]},
+
+{id:"security-services",lv:5,t:"Security services in practice",min:60,
+goal:"Encrypt data, keep secrets out of code and detect threats.",
+sc:"Home security: a safe whose key only you control (KMS), a locked box for spare keys (Secrets Manager), a guard at the gate who checks visitors (WAF), cameras that flag strange behaviour (GuardDuty) and a monthly inspection report (Security Hub).",
+key:[
+"<b>KMS</b> creates and controls encryption keys. Most services encrypt with a KMS key in one click, and every use of the key is logged in CloudTrail.",
+"<b>Secrets Manager</b> stores secrets with automatic rotation. <b>Systems Manager Parameter Store</b> suits plain settings and simple secrets.",
+"<b>ACM</b> issues free public TLS certificates for load balancers and CloudFront.",
+"<b>WAF</b> blocks web attacks (SQL injection, bad bots, too many requests) at CloudFront, ALB or API Gateway. <b>Shield Standard</b> DDoS protection is automatic and free.",
+"<b>GuardDuty</b> detects threats from logs. <b>Inspector</b> scans EC2, container images and Lambda for vulnerabilities. <b>Macie</b> finds sensitive data in S3. <b>Security Hub</b> gathers findings and best-practice checks in one place."],
+ht:"A security baseline for a new account",
+how:["MFA everywhere, and no access keys for people.","Turn on GuardDuty and Security Hub in your Region.","Turn on EBS encryption by default (EC2 settings) and use SSE-KMS for sensitive buckets.","Move every password and API key into Secrets Manager.","Put WAF with managed rule groups in front of public apps."],
+pat:[["A database password sits in the code","Secrets Manager with rotation"],["Bots are hammering the login page","WAF rate-based rule"],["‘Have we been compromised?’","GuardDuty findings"]],
+lab:[["Generate, store, read and delete a secret, then turn on threat detection:","PASS=$(aws secretsmanager get-random-password --password-length 24 \\\n  --query RandomPassword --output text)\naws secretsmanager create-secret --name lab/db-password --secret-string \"$PASS\"\naws secretsmanager get-secret-value --secret-id lab/db-password \\\n  --query SecretString --output text\naws secretsmanager delete-secret --secret-id lab/db-password --force-delete-without-recovery\n\n# GuardDuty starts with a 30-day free trial\naws guardduty create-detector --enable"]],
+cost:"GuardDuty, Security Hub and Inspector start with free trials, then bill by usage. Each stored secret has a monthly fee. Turn off trial services you don't need after the lab.",
+quiz:[["Where should a database password live?",["In the Git repository","In Secrets Manager","In user data","Inside the AMI"],1,"Secrets Manager keeps it encrypted, audited and rotatable."],
+["Which service detects suspicious API activity and compromised instances?",["Inspector","GuardDuty","Macie","ACM"],1,"GuardDuty analyses CloudTrail, VPC flow and DNS logs for threats."]],
+doc:["AWS security documentation","https://docs.aws.amazon.com/security/"]},
+
+{id:"adv-networking",lv:5,t:"Advanced networking",min:60,
+goal:"Connect many VPCs and your office network privately.",
+sc:"Two housing societies can build a private bridge between them (peering). With twenty societies, bridges everywhere become chaos, so you build one central bus station (Transit Gateway). Your office across the city connects through a secure tunnel (VPN) or a dedicated private road (Direct Connect).",
+key:[
+"<b>Gateway endpoints</b> (S3 and DynamoDB) are free and live in route tables. <b>Interface endpoints</b> (PrivateLink) place a private IP for a service in your subnet and bill per hour.",
+"<b>VPC peering</b> is one-to-one and not transitive: A↔B plus B↔C does not give A↔C. The CIDRs must not overlap.",
+"<b>Transit Gateway</b> is a hub for many VPCs and on-premises links, with its own route tables for separating traffic.",
+"<b>Site-to-Site VPN</b> runs encrypted tunnels over the internet and is quick to set up. <b>Direct Connect</b> is a dedicated private connection with steady performance.",
+"<b>Route 53 Resolver endpoints</b> connect DNS between AWS and your own network."],
+ht:"Plan networking for a growing company",
+how:["Give every account and VPC its own non-overlapping CIDR from the start, with a written IP plan.","A few VPCs: peering. Many VPCs: Transit Gateway.","Private access to AWS services: gateway endpoints first, interface endpoints where needed.","Office link: VPN now, Direct Connect when traffic or compliance demands it, with VPN kept as backup."],
+pat:[["Private servers need S3 without NAT costs","S3 gateway endpoint"],["Ten or more VPCs to connect","Transit Gateway"],["Offer your service privately to other accounts","PrivateLink endpoint service"]],
+lab:[["Add an S3 gateway endpoint to a route table, then list your endpoints:","aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 \\\n  --service-name com.amazonaws.ap-south-1.s3 \\\n  --route-table-ids rtb-0123456789abcdef0\n\naws ec2 describe-vpc-endpoints \\\n  --query \"VpcEndpoints[].{ID:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType}\" --output table"]],
+cost:"Gateway endpoints are free. Transit Gateway, interface endpoints, VPN and NAT gateways all bill per hour plus per GB.",
+quiz:[["VPC A peers with B, and B peers with C. Can A reach C through B?",["Yes","No, peering is not transitive","Only for S3","Only through NAT"],1,"You need a direct A–C peering or a Transit Gateway."],
+["What is the cheapest private path from private subnets to S3?",["A NAT gateway","An S3 gateway endpoint","An interface endpoint","Direct Connect"],1,"Gateway endpoints for S3 and DynamoDB cost nothing."]],
+doc:["AWS Transit Gateway","https://docs.aws.amazon.com/vpc/latest/tgw/"]},
+
+{id:"cost-optimization",lv:5,t:"Cost optimisation at scale",min:50,
+goal:"Find waste and cut a bill without hurting reliability.",
+sc:"At month-end you check where your salary went: lights left on in empty rooms (idle resources), a gym membership you never use (oversized servers), and a phone plan far bigger than you need (the wrong pricing model). Cloud bills leak in exactly the same ways.",
+key:[
+"Visibility first: Cost Explorer, cost allocation tags, Budgets, Cost Anomaly Detection and detailed cost and usage exports.",
+"Rightsize using <b>Compute Optimizer</b> recommendations.",
+"Commit for steady use: <b>Compute Savings Plans</b> (flexible across EC2, Fargate and Lambda) or <b>EC2 Instance Savings Plans</b> (bigger discount, less flexible).",
+"Use Spot for fault-tolerant work and Graviton for better price-performance.",
+"Storage: S3 lifecycle rules and Intelligent-Tiering, gp3 instead of gp2, and delete old snapshots.",
+"Switch dev environments off at night on a schedule."],
+ht:"A monthly cost review",
+how:["Cost Explorer: the top 5 services by cost over the last 3 months.","Find idle resources: unattached EBS volumes, unused Elastic IPs, idle load balancers, NAT gateways with little traffic.","Open Compute Optimizer and rightsize the top recommendations.","Cover only the steady baseline you are sure of with a Savings Plan.","Set budgets per team and Cost Anomaly Detection alerts."],
+pat:[["Steady compute across EC2, Fargate and Lambda","Compute Savings Plan"],["Dev servers idle at night","Stop them on a schedule"],["Logs piling up in S3","Lifecycle to cheaper classes, then expire"]],
+lab:[["Hunt for waste from the CLI:","# Volumes not attached to any instance\naws ec2 describe-volumes --filters Name=status,Values=available \\\n  --query \"Volumes[].{ID:VolumeId,GB:Size,Created:CreateTime}\" --output table\n\n# Elastic IPs not attached to anything\naws ec2 describe-addresses --query \"Addresses[?AssociationId==null].PublicIp\" --output text\n\n# Cost by service for one month (the Cost Explorer API charges a small fee per call)\naws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 \\\n  --granularity MONTHLY --metrics UnblendedCost \\\n  --group-by Type=DIMENSION,Key=SERVICE"]],
+cost:"Compute Optimizer's standard recommendations are free. The Cost Explorer API charges per request.",
+quiz:[["Which commitment discount also covers Fargate and Lambda?",["EC2 Instance Savings Plan","Compute Savings Plan","Reserved Instances","Spot"],1,"Compute Savings Plans apply across instance families, Regions, Fargate and Lambda."],
+["What is the first step before cutting costs?",["Delete random resources","Get visibility: tags, Cost Explorer and budgets","Buy 3-year commitments","Move everything to Spot"],1,"You can't optimise what you can't see."]],
+doc:["Cost optimisation pillar","https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"]},
+
+/* ---------------- LEVEL 6 ---------------- */
+{id:"data-analytics",lv:6,t:"Data and analytics",min:70,
+goal:"Build a small data lake and query it with SQL.",
+sc:"A shop keeps every bill in one huge room (an S3 data lake). A librarian writes an index card for each pile (the Glue Data Catalog). You ask questions in SQL and a clerk searches the piles for you (Athena), then pins a chart on the wall (Quick Sight).",
+key:[
+"<b>S3 as the data lake</b>: raw → cleaned → curated zones. Columnar formats such as Parquet make queries faster and cheaper.",
+"<b>Glue</b>: the Data Catalog (tables and schemas), crawlers, and serverless Spark ETL jobs.",
+"<b>Athena</b>: serverless SQL over files in S3, paid per TB scanned.",
+"Streaming: <b>Kinesis Data Streams</b> for real-time apps; <b>Amazon Data Firehose</b> loads streams into S3, Redshift or OpenSearch.",
+"<b>Redshift</b> is the data warehouse (with a Serverless option) for fast analytics on large structured data. <b>EMR</b> runs Spark and other big-data frameworks.",
+"<b>AWS Quick Sight</b> (formerly Amazon QuickSight) builds dashboards; it is now part of AWS Quick.",
+"<b>Lake Formation</b> adds fine-grained permissions to data-lake tables."],
+ht:"Answer ‘revenue by city’ from CSV files",
+how:["Upload sales CSV files to s3://your-bucket/sales/.","Set an Athena query result location (another S3 prefix).","Create the table with the SQL in the lab, or run a Glue crawler.","Run the query and note ‘Data scanned’.","Convert to Parquet with CREATE TABLE AS and compare how much data is scanned."],
+pat:[["Ad-hoc SQL on files in S3","Athena"],["Heavy BI on large structured data","Redshift"],["Clickstream in real time","Kinesis Data Streams or Firehose"]],
+lab:[["sales.csv (sample data):","order_id,city,amount,order_date\n1001,Mumbai,450.00,2026-12-01\n1002,Pune,1200.50,2026-12-01\n1003,Mumbai,300.00,2026-12-02\n1004,Delhi,875.25,2026-12-02"],
+["In the Athena query editor:","CREATE EXTERNAL TABLE sales (\n  order_id string, city string, amount double, order_date date)\nROW FORMAT DELIMITED FIELDS TERMINATED BY ','\nLOCATION 's3://your-bucket/sales/'\nTBLPROPERTIES ('skip.header.line.count'='1');\n\nSELECT city, SUM(amount) AS revenue\nFROM sales GROUP BY city ORDER BY revenue DESC;"],
+["Convert to Parquet and run the same query on the new table:","CREATE TABLE sales_parquet\nWITH (format = 'PARQUET', external_location = 's3://your-bucket/sales-parquet/') AS\nSELECT * FROM sales;"]],
+cost:"Athena charges per TB scanned, which is tiny for labs. Glue crawlers and jobs bill per DPU-hour, so run them once rather than on a schedule.",
+quiz:[["How do you run SQL directly on CSV or Parquet files in S3 without servers?",["Provisioned Redshift","Athena","RDS","DynamoDB"],1,"Athena reads the files where they sit."],
+["Why convert CSV to Parquet?",["It's easier for people to read","It's columnar and compressed, so less data is scanned and queries cost less","S3 requires it","It encrypts the data"],1,"Athena reads only the columns a query needs."]],
+doc:["Amazon Athena User Guide","https://docs.aws.amazon.com/athena/"]},
+
+{id:"ai-bedrock",lv:6,t:"Generative AI with Amazon Bedrock",min:90,
+goal:"Call foundation models, add RAG over your own documents, and know where agents fit.",
+sc:"Instead of building your own engine, you visit a showroom with many brands and can swap one for another easily. Bedrock is that showroom of AI models behind one API. Knowledge Bases let the model read your company handbook before it answers.",
+key:[
+"<b>Amazon Bedrock</b> gives serverless access to foundation models from Amazon (Nova), Anthropic, Meta, Mistral and others through one API. Your prompts and data are not used to train the base models.",
+"The <b>Converse API</b> is one request format for chat across models, including tool use (function calling).",
+"<b>Knowledge Bases</b> are managed RAG: ingest documents from S3, chunk and embed them, store the vectors (for example in OpenSearch Serverless) and retrieve answers with citations.",
+"<b>Guardrails</b> filter harmful content, block denied topics, redact personal data and check that answers are grounded.",
+"Agents: <b>Bedrock Agents</b> for configured agents, and <b>Bedrock AgentCore</b> (Runtime, Memory, Gateway, Identity, Browser, Code Interpreter, Observability) for running agents built with any framework in production.",
+"<b>SageMaker AI</b> is for training, fine-tuning and hosting your own models when a managed API is not enough."],
+ht:"Build an ‘ask my docs’ assistant",
+how:["Bedrock console → Model catalog: pick a text model and an embeddings model available in your Region.","Upload a few PDFs to an S3 bucket.","Create a Knowledge Base on that bucket, let it create the vector store, then Sync.","Test it in the console and check the citations.","Call RetrieveAndGenerate from a Lambda function behind API Gateway.","Add a Guardrail and a budget alarm before you share it."],
+pat:[["Chat, summarise or extract with a hosted model","Bedrock Converse API"],["Answer from your own documents","Bedrock Knowledge Bases (RAG)"],["Multi-step agents with tools in production","Bedrock AgentCore, or Bedrock Agents"],["Training a custom model","SageMaker AI"]],
+lab:[["Call a model with the Converse API (Python). Copy a model ID or inference profile ID from the model catalog. Some providers ask for a short one-time use-case form first.","import boto3\n\nMODEL_ID = \"paste-a-model-or-inference-profile-id\"\nbrt = boto3.client(\"bedrock-runtime\", region_name=\"ap-south-1\")\n\nresp = brt.converse(\n    modelId=MODEL_ID,\n    messages=[{\"role\": \"user\", \"content\": [{\"text\": \"Explain an Availability Zone in one sentence.\"}]}],\n    inferenceConfig={\"maxTokens\": 200, \"temperature\": 0.3},\n)\nprint(resp[\"output\"][\"message\"][\"content\"][0][\"text\"])\nprint(resp[\"usage\"])  # input and output tokens: what you pay for"],
+["Change the prompt to ask for JSON with two fields, ‘term’ and ‘definition’. What could go wrong in production, and how would you guard against it?",null,"The model may return invalid or extra text. Validate the JSON in code and retry on failure, or use tool use with a JSON schema so the model returns structured arguments."]],
+cost:"You pay per input and output token. A Knowledge Base also pays for its vector store, and OpenSearch Serverless bills hourly even when idle, so delete it after the lab.",
+quiz:[["A model must answer from your company PDFs, with citations. What fits best?",["Fine-tune a model every week","Bedrock Knowledge Bases (RAG)","Paste every PDF into each prompt","Athena"],1,"RAG retrieves the relevant passages at question time and cites them."],
+["What do you mainly pay for when calling a Bedrock model on demand?",["GPU hours","Input and output tokens","Number of users","Nothing"],1,"On-demand inference is priced per token."]],
+doc:["Amazon Bedrock User Guide","https://docs.aws.amazon.com/bedrock/"]},
+
+{id:"architecture-patterns",lv:6,t:"Architecture patterns and migration",min:70,
+goal:"Recognise the standard designs and pick one from the requirements.",
+sc:"Architects don't invent a new kind of staircase for every house; they reuse proven patterns. Cloud architects do the same, and a handful of patterns covers most systems.",
+key:[
+"<b>Three-tier</b>: ALB → app tier (EC2 or ECS in an Auto Scaling group) → RDS Multi-AZ, across two AZs.",
+"<b>Serverless web</b>: CloudFront and S3 for the front end → API Gateway → Lambda → DynamoDB.",
+"<b>Event-driven</b>: services publish events to EventBridge or SNS, and consumers react through SQS and Lambda, so nothing is tightly coupled.",
+"<b>Microservices</b>: each service owns its data and deploys on its own (ECS, EKS or Lambda).",
+"<b>Caching layers</b>: CloudFront for content, ElastiCache for data.",
+"<b>The 7 Rs of migration</b>: retire, retain, rehost (lift and shift), relocate, replatform, repurchase (move to SaaS) and refactor."],
+ht:"Design from a requirement, step by step",
+how:["Read the scenario: ‘A college results site, quiet all year, with 2 lakh students arriving in the first hour of results day.’","Underline the drivers: a huge short spike, read-heavy, the same pages for many users.","Pick the pattern: pre-generated results in S3 behind CloudFront, plus API Gateway → Lambda → DynamoDB for lookups.","Add resilience: DynamoDB on-demand capacity and long CloudFront caching.","Check the pillars: security (private bucket, WAF rate limit) and cost (almost nothing when idle)."],
+pat:[["Huge spikes, idle otherwise","Serverless plus CDN caching"],["Legacy app that must move fast","Rehost on EC2, modernise later"],["Many teams releasing independently","Microservices with events"],["Read-heavy database","Read replicas plus a cache"]],
+lab:[["Design exercise: sketch boxes and arrows for each scenario before opening the model answer. Scenario 1: a photo app where users upload images that need thumbnails.",null,"Browser uploads straight to S3 with a presigned URL → an S3 event goes to SQS → Lambda makes the thumbnail and saves it to S3 → metadata goes in DynamoDB → CloudFront serves the images."],
+["Scenario 2: an internal HR app on Windows and .NET Framework that must leave a data centre within 3 months.",null,"Rehost on EC2 Windows (AWS Application Migration Service), RDS for SQL Server, an ALB in front, sign-in through your existing directory. Plan a later move to modern .NET on containers."],
+["Scenario 3: a chatbot that answers questions from 5,000 policy PDFs.",null,"S3 holds the PDFs → Bedrock Knowledge Base → Lambda behind API Gateway → web UI on S3 and CloudFront, with Cognito sign-in, Bedrock Guardrails and a budget alert."]],
+cost:"Design work is free. Draw before you build.",
+quiz:[["You must move a legacy app to EC2 quickly, without changes. Which R is that?",["Refactor","Rehost","Repurchase","Retire"],1,"Rehosting is lift and shift."],
+["Traffic is near zero most days and huge for one hour. What fits best?",["A fixed fleet of large EC2 instances","Serverless with CDN caching","Dedicated Hosts","One big RDS instance"],1,"You pay for the spike only and nothing while idle."]],
+doc:["AWS Architecture Center","https://aws.amazon.com/architecture/"]},
+
+{id:"capstones",lv:6,t:"Capstone projects",min:480,
+goal:"Prove your skills with three portfolio projects.",
+sc:"Reading about swimming doesn't make you a swimmer. These three projects are the pool: each one uses most of what you have learned and becomes a strong item for your portfolio.",
+key:[
+"<b>Project 1, portfolio site</b>: private S3 + CloudFront with OAC + ACM + Route 53, deployed by GitHub Actions through OIDC. Done when: HTTPS works on your domain, the bucket is not public, and pushing to main deploys.",
+"<b>Project 2, serverless notes API</b>: API Gateway HTTP API + Cognito sign-in + Lambda + DynamoDB, defined in CDK (C# or TypeScript), with alarms and a DLQ. Done when: signed-in users see only their own notes, and cdk destroy removes everything.",
+"<b>Project 3, ask-my-docs AI assistant</b>: S3 documents → Bedrock Knowledge Base → Lambda API → web UI on CloudFront, with Guardrails, Cognito and a budget. Done when: answers cite sources, off-topic questions are refused, and the README states a monthly cost estimate."],
+ht:"How to run each project",
+how:["Write a one-page design: diagram, services, why each one, cost estimate.","Build it in a sandbox account with Infrastructure as Code from day one.","Add monitoring, alarms and a budget.","Write a README with the diagram, your decisions, and what you would change at 100 times the scale.","Tear it down with one command and keep the code on GitHub."],
+pat:[["Show recruiters you know cloud basics","Project 1"],["Show backend, serverless and IaC skills","Project 2"],["Show AI engineering on AWS","Project 3"]],
+lab:[["Start with Project 1 this week. Before you begin, set a budget alert of a few dollars for the sandbox account."],
+["For each project, write the ‘done when’ checks as GitHub issues and close them one by one."]],
+cost:"The biggest risks are the OpenSearch Serverless vector store (billed hourly), NAT gateways and forgotten Fargate tasks. Set a budget alert before each project.",
+quiz:[["Which practice proves you can rebuild everything reliably?",["Screenshots","Infrastructure as Code with one-command deploy and destroy","A long README","Manual console steps"],1,"IaC makes the whole environment repeatable."],
+["Before sharing your AI assistant publicly, what should you add?",["Nothing","Guardrails, sign-in and a budget alert","A bigger model","A public bucket"],1,"Protect users, your data and your bill."]],
+doc:["AWS Skill Builder","https://skillbuilder.aws/"]}
+];
+
+const ROUTE=[
+["Cloud Practitioner","Foundational","Levels 1–2. Skip it if you already hold it."],
+["Solutions Architect – Associate","Associate","Levels 1–5. The most widely recognised technical AWS exam."],
+["AI Practitioner","Foundational","The Bedrock lesson in Level 6. Optional and quick; useful for AI roles."],
+["Developer – Associate","Associate","Levels 4–5. A new exam version launched in December 2026."],
+["Generative AI Developer – Professional","Professional","Level 6 and capstone 3. For building GenAI apps on AWS."]
+];
+const CERTS=[
+["Foundational",[["Cloud Practitioner",""],["AI Practitioner",""]]],
+["Associate",[["Solutions Architect",""],["Developer","New version from December 2026"],["CloudOps Engineer",""],["Data Engineer",""],["Machine Learning Engineer","Updated exam due January 2027"]]],
+["Professional",[["Solutions Architect","New version from November 2026"],["DevOps Engineer",""],["Generative AI Developer",""]]],
+["Specialty",[["Security",""],["Advanced Networking","Retires 31 December 2026"]]],
+["Business",[["AI Business Strategist","Beta exam"]]]
+];
+
+const AZMAP=[
+["Virtual Machines","EC2","Same idea: you manage the operating system."],
+["VM Scale Sets","EC2 Auto Scaling groups",""],
+["Blob Storage","S3","Containers are buckets; access tiers are storage classes."],
+["Managed Disks","EBS",""],
+["Azure Files","EFS / FSx",""],
+["Azure SQL Database","RDS / Aurora",""],
+["Cosmos DB","DynamoDB","Plan partition keys with the same care."],
+["Dataverse","No direct match","Closest is DynamoDB or RDS behind your own API."],
+["Azure Functions","Lambda",""],
+["Logic Apps / Power Automate","Step Functions + EventBridge","AppFlow covers some SaaS connectors."],
+["Service Bus queues and topics","SQS / SNS","Amazon MQ if you need a classic message broker."],
+["Event Grid","EventBridge",""],
+["Virtual Network (VNet)","VPC",""],
+["Network security group","Security group + network ACL","NSGs can deny; AWS security groups can only allow."],
+["Application Gateway","Application Load Balancer","WAF attaches to both."],
+["Front Door / Azure CDN","CloudFront",""],
+["Azure DNS","Route 53",""],
+["Microsoft Entra ID (staff)","IAM Identity Center","Identity Center can use Entra ID as its identity source."],
+["Entra External ID","Amazon Cognito","Sign-in for your app's customers."],
+["Azure RBAC","IAM policies and roles","AWS permissions are JSON policy documents."],
+["Management groups / subscriptions","Organizations OUs / accounts",""],
+["Azure Policy","SCPs + AWS Config rules",""],
+["ARM / Bicep","CloudFormation / CDK",""],
+["Azure DevOps Pipelines","CodePipeline + CodeBuild","GitHub Actions works with both clouds."],
+["Azure Monitor / Application Insights","CloudWatch + X-Ray",""],
+["Key Vault","KMS + Secrets Manager",""],
+["AKS","EKS",""],
+["Container Apps","ECS on Fargate",""],
+["Azure Container Registry","ECR",""],
+["Azure OpenAI / AI Foundry","Amazon Bedrock",""],
+["Copilot Studio agents","Bedrock Agents / AgentCore","Different products, but the agent ideas carry over."],
+["Azure Machine Learning","SageMaker AI",""],
+["Azure AI Search","OpenSearch Service / Bedrock Knowledge Bases",""],
+["Power BI","AWS Quick Sight",""],
+["Data Factory","AWS Glue",""],
+["Synapse / Fabric warehouse","Redshift",""]
+];
+
+const GLOSS=[
+["AMI","Amazon Machine Image: the disk template an EC2 instance starts from."],
+["ARN","Amazon Resource Name: the unique ID of a resource, such as arn:aws:s3:::my-bucket."],
+["Availability Zone","One or more isolated data centres inside a Region."],
+["CIDR","A way to write an IP range, such as 10.0.0.0/16. The smaller the number after the slash, the bigger the range."],
+["Cold start","Extra delay when Lambda starts a new environment for a function."],
+["Dead-letter queue","A queue that collects messages that failed processing too many times."],
+["Edge location","A small AWS site close to users, used by CloudFront and Route 53."],
+["Elasticity","Adding and removing capacity automatically as demand changes."],
+["Embedding","A list of numbers that captures the meaning of text, used for semantic search and RAG."],
+["Execution role","The IAM role a Lambda function or ECS task uses to call other services."],
+["Fargate","Serverless compute for containers: no instances to manage."],
+["Guardrail","A Bedrock policy that filters harmful content, blocks topics and redacts personal data."],
+["IAM role","An identity that is assumed temporarily and gives short-lived credentials."],
+["Inference profile","A Bedrock ID that routes model calls, sometimes across several Regions."],
+["Least privilege","Granting only the permissions a task needs, nothing more."],
+["Multi-AZ","Running a copy in a second Availability Zone so one failure doesn't stop the service."],
+["NAT gateway","Lets private-subnet resources reach the internet without being reachable from it."],
+["Origin Access Control","Lets CloudFront read a private S3 bucket."],
+["Partition key","The DynamoDB attribute that decides where an item is stored and how it is looked up."],
+["Presigned URL","A time-limited link that grants access to one private S3 object."],
+["RAG","Retrieval-augmented generation: fetch relevant documents first, then let the model answer from them."],
+["Region","A geographic area containing several Availability Zones, such as ap-south-1."],
+["RPO","Recovery point objective: the most data, in time, you can afford to lose."],
+["RTO","Recovery time objective: the longest you can afford to be down."],
+["Savings Plan","A 1- or 3-year spending commitment in exchange for a lower price."],
+["SCP","Service control policy: an Organizations rule that caps what accounts can do."],
+["Security group","A stateful, allow-only firewall around instances and other network interfaces."],
+["Serverless","Services where AWS runs the servers and you pay per use, such as Lambda and DynamoDB."],
+["Spot Instance","Spare EC2 capacity at a deep discount that AWS can reclaim with a 2-minute warning."],
+["Stack","A set of resources created and managed together from one CloudFormation template."],
+["Subnet","A slice of a VPC's IP range, inside one Availability Zone."],
+["Target group","The set of servers or containers a load balancer sends traffic to."],
+["Token","A chunk of text a model reads or writes; Bedrock prices calls per token."],
+["VPC endpoint","A private connection from your VPC to an AWS service, without the internet."],
+["Visibility timeout","How long SQS hides a message while one worker processes it."]
+];
+
+const CHECKS=[
+["Root user has MFA and no access keys","Account menu → Security credentials."],
+["Daily work uses your own admin sign-in, not root","IAM Identity Center user, or an IAM user while learning."],
+["A budget alert emails you","Zero-spend template, or a small monthly amount."],
+["One home Region chosen for all labs","For example ap-south-1, Mumbai."],
+["Lab resources tagged project=aws-learning","So Cost Explorer can show what they cost."],
+["Cleanup after every lab","Instances, NAT gateways, load balancers, databases, Fargate services, vector stores."],
+["Bill checked once a week","Billing → Bills, or Cost Explorer by service."],
+["No access keys ever committed to Git","Use SSO profiles locally and OIDC in pipelines."]
+];
+
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="awsPath.v1";
+let st={done:{},quiz:{},certs:{},safe:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);for(const k in st)if(d&&typeof d[k]==="object"&&d[k])st[k]=d[k];}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+LESSONS.forEach((l,i)=>{l.n=i+1;});
+const byId={};LESSONS.forEach(l=>{byId[l.id]=l;});
+const TOTAL=LESSONS.length;
+const totalMin=LESSONS.reduce((a,l)=>a+l.min,0);
+const doneCount=()=>LESSONS.filter(l=>st.done[l.id]).length;
+const nextLesson=()=>LESSONS.find(l=>!st.done[l.id]);
+
+/* ---------- home ---------- */
+function renderHero(){
+  const d=doneCount();
+  $("#f-hours").textContent="≈"+Math.round(totalMin/60);
+  $("#f-prog").textContent=d+"/"+TOTAL;
+  $("#f-prog-l").textContent=d===TOTAL?"lessons completed. Well done!":"lessons completed";
+  const nx=nextLesson(),cta=$("#cta");
+  if(!nx){cta.href="#capstones";cta.textContent="Review the capstones";}
+  else{cta.href="#"+nx.id;cta.textContent=d===0?"Start lesson 1: "+nx.t:"Continue: "+nx.t;}
+  renderPace();
+}
+function renderPace(){
+  const hpw=+$("#pace").value||7;
+  const leftMin=LESSONS.filter(l=>!st.done[l.id]).reduce((a,l)=>a+l.min,0);
+  const hrs=Math.round(leftMin/60);
+  const weeks=Math.max(1,Math.ceil(leftMin/60/hpw));
+  $("#pace-out").textContent=hrs===0?"You've finished every lesson.":"About "+weeks+" week"+(weeks>1?"s":"")+" to finish the remaining "+hrs+" hours.";
+}
+function renderRoadmap(){
+  const q=$("#search").value.trim().toLowerCase();
+  const html=LEVELS.map(lv=>{
+    const ls=LESSONS.filter(l=>l.lv===lv.n);
+    const shown=ls.filter(l=>!q||(l.t+" "+l.goal+" "+l.key.join(" ")+" "+l.pat.flat().join(" ")).toLowerCase().includes(q));
+    if(!shown.length)return "";
+    const d=ls.filter(l=>st.done[l.id]).length;
+    return `<section class="lvl" id="level-${lv.n}"><header><p class="tag">Level ${lv.n} · ${lv.tier}</p><h3>${lv.name}</h3><p>${lv.blurb}</p>
+<div class="lp"><span>${d} of ${ls.length} done</span><div class="bar"><i style="width:${Math.round(d/ls.length*100)}%"></i></div></div></header>
+<ol class="ls">${shown.map(l=>`<li><a href="#${l.id}"><span class="no">${l.n}</span><span class="lt"><b>${l.t}</b><small>${l.goal}</small></span><span class="mn">${l.min} min</span><span class="ck${st.done[l.id]?" on":""}" title="${st.done[l.id]?"Done":"Not done yet"}">${st.done[l.id]?"✓":""}</span></a></li>`).join("")}</ol></section>`;
+  }).join("");
+  $("#levels").innerHTML=html||`<p class="empty">No lessons match “${esc(q)}”. Try a shorter word.</p>`;
+}
+function renderCerts(){
+  $("#route").innerHTML=ROUTE.map((r,i)=>`<li><span class="st">${i+1}</span><b>${r[0]}</b><i>${r[1]}</i><p>${r[2]}</p></li>`).join("");
+  let k=0;
+  $("#clist").innerHTML=CERTS.map(g=>`<div><h3>${g[0]}</h3>${g[1].map(c=>{const id="cert-"+(k++);return `<label for="${id}"><input type="checkbox" id="${id}" data-save="certs" ${st.certs[id]?"checked":""}><span>${c[0]}${c[1]?`<small>${c[1]}</small>`:""}</span></label>`;}).join("")}</div>`).join("");
+}
+function renderMap(){
+  $("#maprows").innerHTML=AZMAP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+function renderChecks(){
+  $("#chk").innerHTML=CHECKS.map((c,i)=>{const id="safe-"+i;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-save="safe" ${st.safe[id]?"checked":""}><span>${c[0]}<small>${c[1]}</small></span></label></li>`;}).join("");
+}
+function renderGloss(){
+  const q=$("#gq").value.trim().toLowerCase();
+  const rows=GLOSS.filter(g=>!q||(g[0]+" "+g[1]).toLowerCase().includes(q));
+  $("#gl").innerHTML=rows.length?rows.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join(""):`<p class="empty">No terms match “${esc(q)}”.</p>`;
+}
+
+/* ---------- lesson ---------- */
+const codeBlock=c=>`<div class="code"><button class="copy" type="button">Copy</button><pre><code>${esc(c)}</code></pre></div>`;
+const calcHTML=`<div class="calc"><label for="cidr">CIDR block</label><input type="text" id="cidr" value="10.0.1.0/24" autocomplete="off" spellcheck="false" inputmode="decimal"><div id="cidr-out"></div></div>`;
+
+const perm=(seed,n)=>{let x=7;for(const ch of seed)x=(Math.imul(x,31)+ch.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=(x>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+function quizHTML(l){
+  const picks=st.quiz[l.id]||{};
+  return l.quiz.map((q,k)=>{
+    const p=picks[k];const answered=p!==undefined;
+    return `<div class="q" data-k="${k}"><p class="qq">${k+1}. ${q[0]}</p>${perm(l.id+":"+k,q[1].length).map(j=>[q[1][j],j]).map(([o,j])=>{
+      let c="";if(answered){if(j===q[2])c=" right";else if(j===p)c=" wrong";}
+      return `<button type="button" class="opt${c}" data-j="${j}"${answered?" disabled":""}>${o}</button>`;}).join("")}
+<p class="why"${answered?"":" hidden"}>${answered?(p===q[2]?"<b>Correct.</b> ":"<b>Not quite.</b> ")+q[3]:""}</p></div>`;
+  }).join("")+(Object.keys(picks).length?`<button type="button" class="btn" id="retry">Try the questions again</button>`:"");
+}
+function renderLesson(l){
+  const lv=LEVELS[l.lv-1],prev=LESSONS[l.n-2],next=LESSONS[l.n];
+  const sib=LESSONS.filter(x=>x.lv===l.lv);
+  $("#rail").innerHTML=`<p class="tag">Level ${lv.n} · ${lv.name}</p><ol>${sib.map(x=>`<li><a href="#${x.id}"${x.id===l.id?' class="cur" aria-current="page"':""}>${st.done[x.id]?"✓ ":""}${x.t}</a></li>`).join("")}</ol><a class="btn" href="#roadmap">All levels</a>`;
+  const done=!!st.done[l.id];
+  $("#lbody").innerHTML=`<div class="crumb"><a href="#roadmap">← Roadmap</a><span>Level ${lv.n} · ${lv.name}</span><span>Lesson ${l.n} of ${TOTAL}</span></div>
+<h1>${l.t}</h1>
+<div class="meta"><span>${l.min} minutes, including the lab</span><button type="button" class="btn${done?" solid":""}" id="done" aria-pressed="${done}">${done?"✓ Completed":"Mark as complete"}</button></div>
+<p class="goal"><b>You will be able to:</b> ${l.goal}</p>
+<h2>The story</h2><p class="story">${l.sc}</p>
+<h2>Explained simply</h2><ul class="keys">${l.key.map(k=>`<li>${k}</li>`).join("")}</ul>
+<h2>Step by step</h2><h3>${l.ht}</h3><ol class="steps">${l.how.map(s=>`<li>${s}</li>`).join("")}</ol>
+<h2>Patterns to remember</h2><div class="scroll"><table class="pats stack"><thead><tr><th>When you see…</th><th>Reach for…</th></tr></thead><tbody>${l.pat.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</tbody></table></div>
+<h2>Hands-on lab</h2><ol class="steps">${l.lab.map(s=>`<li><p>${s[0]}</p>${s[1]==="@calc"?calcHTML:s[1]?codeBlock(s[1]):""}${s[2]?`<details><summary>Show a model answer</summary><p>${s[2]}</p></details>`:""}</li>`).join("")}</ol>
+<h2>Watch your bill</h2><p class="bill"><b>Cost check:</b> ${l.cost}</p>
+<h2>Check yourself</h2><div id="quiz">${quizHTML(l)}</div>
+<h2>Go deeper</h2><p>Official docs: <a href="${l.doc[1]}">${l.doc[0]}</a></p>
+<div class="nav2">${prev?`<a class="btn" href="#${prev.id}">← ${prev.t}</a>`:`<a class="btn" href="#roadmap">← Roadmap</a>`}${next?`<a class="btn solid" href="#${next.id}">Next: ${next.t} →</a>`:`<a class="btn solid" href="#certs">See the certification route →</a>`}</div>`;
+  if($("#cidr"))calc();
+}
+
+/* ---------- subnet calculator ---------- */
+function calc(){
+  const out=$("#cidr-out");if(!out)return;
+  const v=$("#cidr").value.trim();
+  const m=v.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+  if(!m){out.innerHTML=`<p class="cwarn">Type a block such as 10.0.1.0/24.</p>`;return;}
+  const o=m.slice(1,5).map(Number),p=+m[5];
+  if(o.some(x=>x>255)||p>32){out.innerHTML=`<p class="cwarn">That is not a valid IPv4 CIDR block.</p>`;return;}
+  const ip=o[0]*16777216+o[1]*65536+o[2]*256+o[3];
+  const size=2**(32-p),net=Math.floor(ip/size)*size,last=net+size-1;
+  const f=n=>[Math.floor(n/16777216)%256,Math.floor(n/65536)%256,Math.floor(n/256)%256,n%256].join(".");
+  const usable=Math.max(0,size-5);
+  const cells=[["Network",f(net)+"/"+p],["Range",f(net)+" – "+f(last)],["Total addresses",size.toLocaleString("en-IN")],["Reserved by AWS","5"],["Usable for your resources",usable.toLocaleString("en-IN")],["First usable",size>5?f(net+4):"none"],["Last usable",size>5?f(last-1):"none"]];
+  let warn="";
+  if(p<16||p>28)warn+=`<p class="cwarn">AWS VPCs and subnets must be between /16 and /28.</p>`;
+  if(ip!==net)warn+=`<p class="cwarn">You typed a host address; this block really starts at ${f(net)}.</p>`;
+  out.innerHTML=`<div class="cout">${cells.map(c=>`<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join("")}</div>${warn}<p style="font-size:14px;color:var(--mut);margin:8px 0 0">AWS keeps the first four addresses (network, VPC router, DNS, future use) and the last one.</p>`;
+}
+
+/* ---------- router ---------- */
+function renderHome(){renderHero();renderRoadmap();renderCerts();renderChecks();}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const l=byId[h];
+  if(l){
+    $("#home").hidden=true;$("#lesson").hidden=false;renderLesson(l);window.scrollTo(0,0);
+  }else{
+    $("#lesson").hidden=true;$("#home").hidden=false;renderHome();
+    const el=h&&document.getElementById(h);
+    if(el)el.scrollIntoView();else if(!h)window.scrollTo(0,0);
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.classList.contains("copy")){
+    const txt=t.parentElement.querySelector("code").textContent;
+    const ok=()=>{t.textContent="Copied";setTimeout(()=>{t.textContent="Copy";},1500);};
+    const fail=()=>{const r=document.createRange();r.selectNodeContents(t.parentElement.querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Selected: press Ctrl+C";setTimeout(()=>{t.textContent="Copy";},2500);};
+    try{navigator.clipboard.writeText(txt).then(ok,fail);}catch(err){fail();}
+    return;
+  }
+  const l=byId[decodeURIComponent(location.hash.slice(1))];
+  if(!l)return;
+  if(t.id==="done"){
+    if(st.done[l.id])delete st.done[l.id];else st.done[l.id]=true;
+    save();renderLesson(l);return;
+  }
+  if(t.id==="retry"){delete st.quiz[l.id];save();$("#quiz").innerHTML=quizHTML(l);return;}
+  if(t.classList.contains("opt")){
+    const k=+t.closest(".q").dataset.k,j=+t.dataset.j;
+    (st.quiz[l.id]=st.quiz[l.id]||{})[k]=j;
+    save();$("#quiz").innerHTML=quizHTML(l);
+    const qs=document.querySelectorAll("#quiz .q")[k];if(qs)qs.querySelector(".why").focus?.();
+  }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.save){st[t.dataset.save][t.id]=t.checked;if(!t.checked)delete st[t.dataset.save][t.id];save();}
+  if(t.id==="pace")renderPace();
+});
+document.addEventListener("input",e=>{
+  const id=e.target.id;
+  if(id==="search")renderRoadmap();
+  else if(id==="gq")renderGloss();
+  else if(id==="cidr")calc();
+});
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>{
+  e.detail.setRows("#levels",LESSONS.map(l=>({"Lesson":l.n+". "+l.t,"Level":l.lv+". "+LEVELS[l.lv-1].name,"Minutes":String(l.min),"Goal":l.goal,"Done":st.done[l.id]?"Yes":"No","Docs":l.doc[1]})));
+});
+
+renderMap();renderGloss();route();
+}
+</script>
+</body>
+</html>
